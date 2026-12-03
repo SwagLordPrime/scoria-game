@@ -599,7 +599,7 @@ function bossAssertions(canon, seeker) {
   const borckS = seeker['Borck solo Lv10 (the wall)'];
   check(`BORCK-SOLO IS A STALL-LOSS both ways (canonical ${borckC.wr}% · Calcify-wall ${borckS.wr}%) — Calcify does NOT out-sustain Lifedrain`,
     borckC.wr === 0 && borckS.wr === 0);
-  if (borckS.wr > 0) console.log('        *** CALCIFY FLIPPED THE WALL — report to Shane before touching ANYTHING ***');
+  if (borckS.wr > 0) console.log('        *** CALCIFY FLIPPED THE WALL — report to SwagLordPrime before touching ANYTHING ***');
 }
 
 // ---- run -----------------------------------------------------------------------

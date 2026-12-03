@@ -519,7 +519,7 @@ function duelSuite() {
 
   // Three fights cannot reach their band inside this phase's tuning authority (corelock
   // levels ±1). Measured escapes, from the level sweep: sellsword needs +3 (74.2%),
-  // outrider +2 (62.4%), collector +2 (45.9%) — all beyond ±1, so they are Shane's
+  // outrider +2 (62.4%), collector +2 (45.9%) — all beyond ±1, so they are SwagLordPrime's
   // calls and they are FLAGGED, not failed. This is the P11 convention for a number
   // outside its target that the phase has no authority to close (there, the misery
   // rows). The set is asserted EXACTLY, so a NEW band miss still fails the sim.

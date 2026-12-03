@@ -89,14 +89,14 @@ export const MOVES = {
 
   // -- PHASE10 — the wolf line's kit (§3). Both STATUS-FREE BY DESIGN: starter damage
   // kits stay clean so the boss-sim bands hold (the Phase-6/7 discipline). Names are
-  // working names — Shane vetoes at playtest; renaming is a one-line change here.
+  // working names — SwagLordPrime vetoes at playtest; renaming is a one-line change here.
   'Static Lash': { type: 'Gale', kind: 'physical', power: 6 }, // Emberlash-tier
   'Deadband Howl': { type: 'Gale', kind: 'physical', power: 8 }, // Voltwraith's evolve-reward signature
 
   // -- PHASE11 — the control carriers (§4, ledger #19: Stun + Sleep only; Shock and
   // Charmed ship dark with NO carrier). Low powers are deliberate — you pick these FOR
   // the status (the Phase-7 finding). Starter kits stay status-free, the standing
-  // discipline. ⚠ Names NOT LOCKED (Undertoll / Lull / Concuss) — Shane vetoes.
+  // discipline. ⚠ Names NOT LOCKED (Undertoll / Lull / Concuss) — SwagLordPrime vetoes.
   'Undertoll': { type: 'Tide', kind: 'magic', power: 4, applies: { status: 'Sleep', chance: 0.3 } }, // the bell tolls you under
   'Lull': { type: 'Neutral', kind: 'magic', power: 3, applies: { status: 'Sleep', chance: 0.3 } }, // the lantern-lure gets teeth
   'Concuss': { type: 'Neutral', kind: 'physical', power: 4, applies: { status: 'Stunned', chance: 0.2 } }, // a stone limb, swung flat
@@ -104,7 +104,7 @@ export const MOVES = {
   // -- PHASE12 — Charmed's debut (§5, ledger #29). Gloam lives on NOTHING in the wild:
   // its only carrier is the Ledger collector's Murkmaw override kit (data/corelocks.js).
   // Wild Murkmaw stays a pure epic chase with its base kit, untouched — the deep one is
-  // not the one whispering. ⚠ Name NOT LOCKED (Gloam) — Shane vetoes.
+  // not the one whispering. ⚠ Name NOT LOCKED (Gloam) — SwagLordPrime vetoes.
   'Gloam': { type: 'Umbra', kind: 'magic', power: 4, applies: { status: 'Charmed', chance: 0.3 } },
 };
 

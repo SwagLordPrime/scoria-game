@@ -3,7 +3,7 @@
 //
 // Notices are the world's voice, not a quest log: short, dry, a little wrong, and they
 // never explain themselves (STORY_AND_WORLD §8). Nobody tells you what is moving in the
-// grass. Shane tone-reviews at playtest.
+// grass. SwagLordPrime tone-reviews at playtest.
 //
 // Def shape:
 //   id / title      — the flag key, and the line pinned to the plank.

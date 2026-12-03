@@ -7,7 +7,7 @@
 // Claim order is NOT here: rival claims resolve against STARTER_CORES (data/creatures.js),
 // the canonical trio order that is the P12 contract.
 //
-// ⚠ Working names throughout (Marga / Brann / Vess) — Shane vetoes at playtest.
+// ⚠ Working names throughout (Marga / Brann / Vess) — SwagLordPrime vetoes at playtest.
 
 export const CORE_DETAILS = {
   Slagling: {

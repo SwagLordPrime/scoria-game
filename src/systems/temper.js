@@ -7,7 +7,7 @@
 // does, the histories have to be REAL, accrued from the player's actual play, not
 // back-filled from zero on the day the teeth arrive. So the meters start turning now.
 //
-// Canon: WORLD_AND_CREATURES §11.1. The escalating faint ramp is Shane's spec — gentle
+// Canon: WORLD_AND_CREATURES §11.1. The escalating faint ramp is SwagLordPrime's spec — gentle
 // the first time, cruel if you keep letting it fall.
 
 export const METER_MAX = 100;

@@ -436,11 +436,11 @@ function bossAssertions(canon, seeker) {
 
   const stat = canon['Staticur solo Lv10 (the easy gate)'];
   const fracLeft = stat.wr > 0 ? stat.avgTeam / stat.teamMaxHp : 0;
-  // ⚠ DETERMINISTIC-BAND NOTE (report to Shane): this matchup has ZERO variance —
+  // ⚠ DETERMINISTIC-BAND NOTE (report to SwagLordPrime): this matchup has ZERO variance —
   // status-free kits both sides, no damage rolls — so a literal 60–90% win rate is
   // unreachable; every trial is the same fight. The band is read in spirit: the
   // Staticur picker WINS the gate, but limps out (≤35% of max HP left — no
-  // steamroll). Shane adjudicates whether that reading stands.
+  // steamroll). SwagLordPrime adjudicates whether that reading stands.
   check(`EASY — Staticur-solo WINS the gate (${stat.wr}%) and limps out (${stat.avgTeam}/${stat.teamMaxHp} HP left = ${(fracLeft * 100).toFixed(0)}% ≤ 35%) [deterministic-band reading]`,
     stat.wr === 100 && fracLeft <= 0.35);
 

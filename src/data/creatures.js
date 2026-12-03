@@ -253,7 +253,7 @@ export const SPECIES = {
     hp: 24, atk: 5, mag: 13, def: 7, spd: 10,
     slots: 4,
     moves: ['Coldlight', 'Beckon'],
-    // PHASE11 §4: the lantern-lure gets teeth. PHASE12 §4 (ledger #27 — Shane's call
+    // PHASE11 §4: the lantern-lure gets teeth. PHASE12 §4 (ledger #27 — SwagLordPrime's call
     // on the P11 seam): Lull drops 7 → 6, and wilds now arm their learnsets, so the
     // route's rare Lv6 Fenlight opens with it. Counter-intuitively this GENTLES the
     // Slagling trap (control trades away damage tempo — P11 finding, re-simmed in §6).

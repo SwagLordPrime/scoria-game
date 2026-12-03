@@ -8,7 +8,7 @@
 //   - table tiles ('p') + three 'core' objects the WorldScene renders/inspects while
 //     flags.starterChoice is unset (details in data/starterCores.js);
 //   - the handler (Marga) + the two rival greenhorns (Brann / Vess) — ⚠ working
-//     names, Shane vetoes at playtest. NPC `lines` may be a FUNCTION of flags so the
+//     names, SwagLordPrime vetoes at playtest. NPC `lines` may be a FUNCTION of flags so the
 //     room changes register once the pick is made;
 //   - doorBlock: the soft-block (§2.2) — until flags.starterChoice, the door warp
 //     plays a patron line instead of warping. No wall, just a room full of witnesses.

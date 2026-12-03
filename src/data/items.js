@@ -13,7 +13,7 @@
 //   bond      — Temper Bond fed on use (§6; the hearth-berry is canon §11.1's first
 //               active Bond source, arriving with the meters that read it).
 //
-// ⚠ WORKING NAME: hearth-berry (Shane vetoes). Names are one-line changes here.
+// ⚠ WORKING NAME: hearth-berry (SwagLordPrime vetoes). Names are one-line changes here.
 
 export const ITEMS = {
   salve: {

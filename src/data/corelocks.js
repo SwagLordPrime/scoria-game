@@ -25,7 +25,7 @@
 //   rematch       — false everywhere in V1; a won corelock stands down to their `after`.
 //   lines         — { challenge, win, lose, after }, each an array of dialogue lines.
 //
-// ⚠ WORKING NAMES (Shane vetoes at playtest): Ruel (the sellsword), Kest (the outrider).
+// ⚠ WORKING NAMES (SwagLordPrime vetoes at playtest): Ruel (the sellsword), Kest (the outrider).
 // Brann / Vess are P10's, already staked. The collector is deliberately UNNAMED — the
 // Ledger doesn't introduce itself (STORY_AND_WORLD §8).
 
@@ -81,7 +81,7 @@ export const CORELOCKS = [
     tint: 0x9c8f78,
     // §3 bid was Lv6/Lv6. TUNED +1 (the phase's whole authority) by sim-phase12: at Lv6
     // the duo-Lv8 party beat him 100/100/100 and even +1 only reaches 97.8% — he needs
-    // +3 to enter the 55-85 band, which is Shane's call, not this phase's
+    // +3 to enter the 55-85 band, which is SwagLordPrime's call, not this phase's
     // (reports/MEGA_BLOCKERS.md, B-1). The +1 is kept anyway because Lv7 puts Blightspore
     // in the Mireling's mouth, which is the fight he ought to have had all along.
     team: [

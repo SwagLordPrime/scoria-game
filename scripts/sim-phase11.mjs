@@ -23,7 +23,7 @@
 //       Sistern and Concuss-Borck change NOTHING against the immune King, and a global
 //       counter proves no control status EVER lands on him.
 //   (I) The misery check — cunning wild Fenlight vs each solo starter at route levels
-//       (real wild kit), plus the hypothetical Lull-carrier for Shane's seam decision.
+//       (real wild kit), plus the hypothetical Lull-carrier for SwagLordPrime's seam decision.
 //
 // Run:  node scripts/sim-phase11.mjs
 
@@ -556,7 +556,7 @@ function miseryCheck() {
     console.log(`  ${label.padEnd(42)} ${cells.join('   ')}`);
   }
   if (flagged.length) {
-    console.log('  ⚠ FLAGGED (>25% loss — report to Shane, no tuning authority this phase):');
+    console.log('  ⚠ FLAGGED (>25% loss — report to SwagLordPrime, no tuning authority this phase):');
     for (const f of flagged) console.log('    ' + f);
   } else {
     console.log('  all starters within the band (<25% loss)');

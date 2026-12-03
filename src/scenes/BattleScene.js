@@ -392,7 +392,7 @@ export default class BattleScene extends Phaser.Scene {
   // PHASE11 §2.1 — the onAct gate, shared by both sides. Returns true when the chosen
   // action may proceed. A DENIED actor's turn is consumed with one line and NO
   // onAction ticks (a creature that never moved doesn't bleed for moving — noted for
-  // Shane). The Charmed redirect strikes the actor ITSELF at half power — that IS an
+  // SwagLordPrime). The Charmed redirect strikes the actor ITSELF at half power — that IS an
   // exertion, so its onAction statuses bite, and the self-wound can wake a sleeper.
   // (Charmed ships dark this phase — no carrier move — but the path is live for P12.)
   actGate(actor, move, lines) {

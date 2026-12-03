@@ -314,7 +314,7 @@ function temperTest() {
   const c = makeCreature('Mireling', 10);
   check('every instance is born with zeroed meters', c.temper.bond === 0 && c.temper.wrath === 0 && c.temper.faintStreak === 0);
 
-  // The ramp — Shane's spec: 3, 5, 7, 9, 11, then 11 forever.
+  // The ramp — SwagLordPrime's spec: 3, 5, 7, 9, 11, then 11 forever.
   const ramp = [];
   for (let i = 0; i < 7; i++) ramp.push(onFaint(c));
   check(`the faint ramp is 3,5,7,9,11,11,11 — gentle first, cruel if you keep letting it fall (${ramp.join(',')})`,
@@ -540,7 +540,7 @@ const P12_BARS = {
 };
 
 // §7 asks for {0, 2 salves, 2 deep salves}. The 1-salve row is added because it is the
-// question Shane will actually ask when he reads the flags below: does a per-battle item
+// question SwagLordPrime will actually ask when he reads the flags below: does a per-battle item
 // CAP hold the Ember wall where price cannot? (MEGA_BLOCKERS B-6.)
 const BUDGETS = [
   ['0 items', null],

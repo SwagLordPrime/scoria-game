@@ -11,7 +11,7 @@
 // number the sim tunes against, independent of the growth curve.
 //
 // TUNING (re-simmed with evolved forms in the pool — scripts/sim-phase6.mjs; Lifedrain
-// 0.33/0.43 remain Shane's locked call). Phase 5's HP105 Atk13 fell to evolution: the
+// 0.33/0.43 remain SwagLordPrime's locked call). Phase 5's HP105 Atk13 fell to evolution: the
 // mono-Ember starter now arrives as a Lv10 FORGEWROUGHT (evo at Lv9 < cap 10) and beat
 // it 100% with 2 HP left. Landed on **HP105 Atk15 Def12**:
 //   - Ember-only (the solo starter line — Slagling is not wild-catchable) loses 100% at
