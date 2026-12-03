@@ -1,7 +1,7 @@
 # SCORIA: What the War Left — Design Overview
 
 **Title:** **SCORIA: What the War Left** — LOCKED · creatures are **NUMENS** (LOCKED) — full ledger: `design/NAMES.md`
-**Owner:** Shane
+**Owner:** SwagLordPrime
 **Doc status:** PHASES 0–8 SHIPPED & VERIFIED (core loop → leveling → evolution → statuses → the ARCANE EXPANSION). **THE WORLD PASS IS COMPLETE** (spine ✓ map ✓ terrain ✓ roster ✓ names ✓ — see `STORY_AND_WORLD.md`, `ROSTER.md`, `NAMES.md`). **Next: the demo-region build plan (Phase 9)** — Code makes Scoria real.
 **Last updated:** 2026-07-06
 
@@ -144,7 +144,7 @@ authored areas.
 **Format:** turn-based, one active per side + a bench you swap from.
 
 **Per-creature stats:** `HP, Attack, Magic, Defense, Speed` — **Magic is the special-attack
-analog (Shane).** Every move has a **kind: physical | magic**; physical moves scale off
+analog (SwagLordPrime).** Every move has a **kind: physical | magic**; physical moves scale off
 Attack, magic moves off Magic. One shared Defense for now — a split magic-defense ("Ward")
 is a deliberate post-V1 question, not an oversight. Emergent depth already present: Burn's
 −Atk only cripples physical attackers; Sorcerers shrug it off.
@@ -194,7 +194,7 @@ Each type beats the two after it, loses to the two before it. No dead types.
 - Cinder → Tide, Ember
 - Tide → Ember, Bloom
 
-### 7b. The exotic pair (Shane's mechanic · Claude's themes — world-pass addition)
+### 7b. The exotic pair (SwagLordPrime's mechanic · Claude's themes — world-pass addition)
 
 | Type | Flavor |
 | --- | --- |
@@ -205,7 +205,7 @@ The fiction: these two are the **war at the bottom of the world** — the Maw's 
 the world's living spark. Both are barely *of* the world, which is why ordinary elements
 only graze them.
 
-**Chart rules (Shane's spec, formalized):**
+**Chart rules (SwagLordPrime's spec, formalized):**
 - The elemental five attacking Umbra or Aether → **shrugged ×0.85** (a slight resist)
 - **Umbra ↔ Aether → ×1.5 BOTH ways** (mutual annihilation — each is the other's counter)
 - Umbra/Aether attacking the elemental five → neutral ×1
@@ -216,11 +216,11 @@ only graze them.
 
 **Multipliers now:** super ×1.5 · neutral ×1 · shrugged ×0.85 · resisted ×0.66. (Tunable.)
 
-### 7c. Status roster (canon — expanded by Shane, 2026-07-10)
+### 7c. Status roster (canon — expanded by SwagLordPrime, 2026-07-10)
 **Live since Phase 7:** Burn (DoT + −Atk, bites physical only) · Poison (DoT) · Bleed (DoT
 on-action) · Rot (DoT + healing halved). **Queued:** Calcify (self +Def — Borck's kit;
 needs the `target:'self'` hook).
-**Shane's seven additions — canon, built in two waves:**
+**SwagLordPrime's seven additions — canon, built in two waves:**
 - *Wave 1 — ready on the current engine (statMods / tick):* **Slowed** (Spd ×~0.6) ·
   **Hasted** (Spd ×~1.4 — the first pure buff-status; buffs ride the same engine) ·
   **Drowning** (Tide — escalating DoT, short duration).

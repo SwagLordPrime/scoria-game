@@ -34,12 +34,12 @@ never fishes past a kill), commons unchanged.
   100%** of the time. Counter-intuitively a Lull-carrier is GENTLER on Slagling (~22% —
   control trades away damage tempo).
 - **Shipped conservative:** route Fenlights (Lv4–6) never carry Lull (learnset Lv7;
-  wilds only carry base kits). Flagged for Shane.
+  wilds only carry base kits). Flagged for SwagLordPrime.
 - **Interpretation locked into law:** a **denied action does not trigger Bleed's
   on-action bite** (ledger #28).
 - BattleScene ~806 lines — under the extraction bar; no actionResolver split yet.
 
-## Resolutions (Shane + chat-side, 2026-08-10)
+## Resolutions (SwagLordPrime + chat-side, 2026-08-10)
 - **Wilds learn their learnsets** (any entry ≤ level) + **Lull → Lv6** — ships in P12
   with full misery re-sim (ledger #27). Deep Hollow Lv9 Sisterns/Borcks arm up by design.
 - The Slagling-vs-Fenlight trap stands as trap-by-design at 9% spawn, expected to gentle

@@ -2,7 +2,7 @@
 
 **Doc status:** LIVING — the master plan (written 2026-08-06, after the Phase 0–9 audit)
 **Supplements:** `design/*` (the bible) · `PHASE*_BUILD_PLAN.md` (the per-phase pattern this doc feeds)
-**Owner:** Shane · Chat-side Claude authored, Shane approves
+**Owner:** SwagLordPrime · Chat-side Claude authored, SwagLordPrime approves
 
 > Standalone project. This doc is the sequencing law:
 > what gets built, in what order, with which model, and what must be DESIGNED before
@@ -43,10 +43,10 @@
 
 ## 2. The target (locked this session, 2026-08-06)
 
-- **The full game:** a Pokémon-like with **~30 hours of main story** and 10–100 hours of optional side content. Built for Shane + friends first; publishing (free itch.io, or paid) stays an open option, **never a deadline**. The MMO dream is recorded and shelved.
-- **Roguelike elements → THE ARENA SIDE-MODE (Shane, 2026-08-06).** The persistent-world kill from `DESIGN_OVERVIEW §1` **stands** — no run-based core, no meta-unlock loop. The roguelike itch is served by the postgame **brutal arena** already canon in `STORY_AND_WORLD §5`: escalating gauntlets, wagered gilt, opt-in flagged permadeath stakes. It becomes a real, designed mode (Arc F), not just flavor.
+- **The full game:** a Pokémon-like with **~30 hours of main story** and 10–100 hours of optional side content. Built for SwagLordPrime + friends first; publishing (free itch.io, or paid) stays an open option, **never a deadline**. The MMO dream is recorded and shelved.
+- **Roguelike elements → THE ARENA SIDE-MODE (SwagLordPrime, 2026-08-06).** The persistent-world kill from `DESIGN_OVERVIEW §1` **stands** — no run-based core, no meta-unlock loop. The roguelike itch is served by the postgame **brutal arena** already canon in `STORY_AND_WORLD §5`: escalating gauntlets, wagered gilt, opt-in flagged permadeath stakes. It becomes a real, designed mode (Arc F), not just flavor.
 - **Art:** AI-assisted sprite pipeline (+ the procedural system as fallback/underlay) — see §6.
-- **Replayability (Shane, 2026-08-09):** ONE authored campaign. Alternate **faction starts** ship as **NG+ / remix / hard-mode bonus content** — curated 3–4 origins (local faction + ally + rival trio each), optional randomization modifiers, unlocked post-campaign. NOT parallel authored campaigns. See ledger #13–14 and P29.
+- **Replayability (SwagLordPrime, 2026-08-09):** ONE authored campaign. Alternate **faction starts** ship as **NG+ / remix / hard-mode bonus content** — curated 3–4 origins (local faction + ally + rival trio each), optional randomization modifiers, unlocked post-campaign. NOT parallel authored campaigns. See ledger #13–14 and P29.
 - **Cadence:** SCORIA runs steady-most-days when there's time. So this roadmap is **phase-based, not calendar-based** — nothing here has a date, only an order.
 
 ---
@@ -86,7 +86,7 @@ The most important arc: it proves the **repeatable region recipe** (world → ro
 
 | Phase | What ships | Notes |
 | --- | --- | --- |
-| **P16 — Region 2 world** ⚑ | Pick the territory (natural picks off the Emberfall frontier: Bone heartland, or Wayfarer roads toward the Concord). Maps, biome tiles, NPCs, whispers, a settlement, hearths. | The creative pass (geography, whispers, landmarks) is chat-side with Shane; the build is content-only. |
+| **P16 — Region 2 world** ⚑ | Pick the territory (natural picks off the Emberfall frontier: Bone heartland, or Wayfarer roads toward the Concord). Maps, biome tiles, NPCs, whispers, a settlement, hearths. | The creative pass (geography, whispers, landmarks) is chat-side with SwagLordPrime; the build is content-only. |
 | **P17 — Roster batch 2** ⚑ | ~12–15 new numens (designed in ROSTER-pipeline batches chat-side; Aether's first whisper is an option here), encounter tables, sprites. | Design chat-side per the locked template; the Code session is data + sprite entry. |
 | **P18 — Gate 2: the first LEADER** ⚑ | The first faction leader (or their rival, if aligned — the branching gate from `WORLD_AND_CREATURES §10`). Cap raise #2 (15→~20). Full sim suite. | First leader-or-rival fork = first real alignment consequence. Boss design + sim like the Barrow-King got. |
 
@@ -103,7 +103,7 @@ The most important arc: it proves the **repeatable region recipe** (world → ro
 
 ### Arc E — The story lands (P23–P26)
 
-Story content is written **chat-side with Shane** (the tone bar is his); Code wires delivery. Every phase reuses the P14 flag framework.
+Story content is written **chat-side with SwagLordPrime** (the tone bar is his); Code wires delivery. Every phase reuses the P14 flag framework.
 
 | Phase | What ships | Notes |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ Story content is written **chat-side with Shane** (the tone bar is his); Code wi
 | **ART SPIKE** ⚑ (runs early — any time after P12) | The style bible + pipeline proof: 3 existing numens re-sprited via the §6 pipeline, dropped into the live texture keys. Go/no-go on the approach. | Do NOT wait until the end — art batches then ride along with each region. |
 | **P30 — Audio** | Music beds per region + battle; SFX pass. Licensed packs or AI-gen, curated. | |
 | **P31 — Juice** | Battle feel (shake, flashes, HP-bar tweens), transitions, menu polish, title screen art. | |
-| **P32 — Packaging** | Tauri wrap → .exe; file-based saves; an itch.io page (free) **if** Shane feels like it. | The vite `base:'./'` seam was left for exactly this. |
+| **P32 — Packaging** | Tauri wrap → .exe; file-based saves; an itch.io page (free) **if** SwagLordPrime feels like it. | The vite `base:'./'` seam was left for exactly this. |
 
 ---
 
@@ -169,7 +169,7 @@ README/doc refreshes after each phase, changelog notes, package.json hygiene, vo
 
 Useful, narrowly:
 
-- **Longlists for Shane's curation:** name candidates, NPC bark variants, contract flavor-text drafts, numen blurb first-drafts. The tone bar (grounded, no edgelord) means local output is **ore, not metal** — you veto 90%, keep 10%, exactly like the NAMES.md process.
+- **Longlists for SwagLordPrime's curation:** name candidates, NPC bark variants, contract flavor-text drafts, numen blurb first-drafts. The tone bar (grounded, no edgelord) means local output is **ore, not metal** — you veto 90%, keep 10%, exactly like the NAMES.md process.
 - **Log summarization:** sim output digests, playtest-note cleanup.
 - **NOT for code in this repo.** The rework cost of low-context patches to a tuned, sim-guarded codebase eats the savings. Every line of game code goes through Claude Code.
 - **The real local-AI win is image models, not language models** — see §6. If the machine runs local LLMs, it can likely run Stable Diffusion-family models, and THAT is where local compute pays.
@@ -192,7 +192,7 @@ What a well-prepped **mega-session** (multi-agent, full day) can realistically s
 
 Formation shape that fits this repo: **plan agent nothing** (the plan already exists — that's the point), **2 builder agents on disjoint files** (data/ vs scenes/), **1 verify agent running sims + acceptance criteria** before anything merges. Keep it to 3 agents; the codebase is small enough that more just collide.
 
-**What can never be a mega-session:** the ⚑ design decisions, story prose, art taste, balance FEEL. Those are Shane-in-the-loop by design — they're also the fun part, so protect them from automation.
+**What can never be a mega-session:** the ⚑ design decisions, story prose, art taste, balance FEEL. Those are SwagLordPrime-in-the-loop by design — they're also the fun part, so protect them from automation.
 
 **The honest total:** ~23 phases ≈ ~23 Code sessions + ~11 frontier design sessions + playtests. At "steady most days" pace that's roughly a year of hobby cadence to the Act-3 milestone; arena and polish ride behind. No dates, only order — but that's the true size of a 30-hour game, and it's genuinely reachable because the factory already works.
 
@@ -209,11 +209,11 @@ Current landscape, researched 2026-08-06:
 **SCORIA's pipeline (the spike will prove or kill this):**
 
 1. **Style bible first** (F10): canvas size (probably 48–64px creature sprites), the locked muted palette (already exists in `data/palette.js` — a real head start), line/dither rules, silhouette-first composition, "grounded, a little wrong" reference board.
-2. **Per numen:** prompt from the bible's blurb (they're already vivid art briefs — *"a patch of dark with a suggestion of a mouth"*) → batch 10–20 → Shane picks → downscale/re-index to the SCORIA palette → cleanup pass → drop into the existing texture key. The procedural system stays as the instant-placeholder tier for new designs.
+2. **Per numen:** prompt from the bible's blurb (they're already vivid art briefs — *"a patch of dark with a suggestion of a mouth"*) → batch 10–20 → SwagLordPrime picks → downscale/re-index to the SCORIA palette → cleanup pass → drop into the existing texture key. The procedural system stays as the instant-placeholder tier for new designs.
 3. **Environments:** RD Tile / tile LoRAs for tileset textures; the ASCII map system doesn't change at all — only `render/textures.js` swaps art in.
 4. **Consistency guard:** one LoRA or style-reference set per the style bible, re-used for every batch, so numen #40 matches numen #4.
 
-Budget honesty: $0 (full local) to ~$15/mo (hosted RD/PixelLab convenience). Versus ~$50–200/creature commissioned, the AI pipeline is what makes a 150-numen north star survivable — with Shane as art director instead of artist.
+Budget honesty: $0 (full local) to ~$15/mo (hosted RD/PixelLab convenience). Versus ~$50–200/creature commissioned, the AI pipeline is what makes a 150-numen north star survivable — with SwagLordPrime as art director instead of artist.
 
 ---
 
@@ -227,11 +227,11 @@ Budget honesty: $0 (full local) to ~$15/mo (hosted RD/PixelLab convenience). Ver
 
 ## 8. First three moves
 
-1. ~~Hygiene pass~~ ✅ DONE 2026-08-09 (git repo + tag + renames; Shane's two manual steps: rename the folder, push to GitHub — see §7).
+1. ~~Hygiene pass~~ ✅ DONE 2026-08-09 (git repo + tag + renames; SwagLordPrime's two manual steps: rename the folder, push to GitHub — see §7).
 2. ~~P10 build plan~~ ✅ DONE 2026-08-09 — `PHASE10_BUILD_PLAN.md` is written and ready for Code.
 3. **NEXT: run P10 in Claude Code**, playtest it, then the **F1 design session** (control seam + wave-2 statuses + AI policy) whenever there's a spare evening — pure chat-side design, unblocks P11.
 
-## 9. Decisions ledger — 2026-08-09 session (Shane's calls of record)
+## 9. Decisions ledger — 2026-08-09 session (SwagLordPrime's calls of record)
 
 | # | Decision | The call | Feeds |
 | --- | --- | --- | --- |
@@ -246,7 +246,7 @@ Budget honesty: $0 (full local) to ~$15/mo (hosted RD/PixelLab convenience). Ver
 | 9 | Core economy | **Tiered salvage cores** — rough / trued / forge-sealed; shops never run dry of roughs. | P13 |
 | 10 | Wipe penalty | **~10% carried gilt lost on blackout** (never items/numens); lands with the economy. | P13 |
 | 11 | Region 2 | **The Bone heartland** through the Hollow's threshold; the somber warden is the first LEADER gate. | Arc C |
-| 12 | Repo identity | **Rename everything** — repo/package `scoria`; the folder rename is Shane's manual step. | §7 |
+| 12 | Repo identity | **Rename everything** — repo/package `scoria`; the folder rename is SwagLordPrime's manual step. | §7 |
 | 13 | Faction-start vision (dropped mid-session) | P10 = **fiction reframe only**: the handler names each core's faction origin (Forge-make / barrow-salvage / the Remnant castoff nobody wants). ROSTER §7's fixed-trio lock and the gate tuning HOLD for the Emberfall start. | P10 |
 | 14 | Alternate faction starts | **NG+ / remix / hard-mode bonus, post-campaign** — curated 3–4 origins, each a local faction+ally+rival trio in that faction's territory, with difficulty/randomization modifiers. ONE authored campaign; replay starts are a mode, not new campaigns. Needs F11 (the ally/rival web). | P29 |
 
@@ -269,12 +269,12 @@ Budget honesty: $0 (full local) to ~$15/mo (hosted RD/PixelLab convenience). Ver
 | --- | --- | --- | --- |
 | 23 | "Lumen" | Typo, confirmed. **Numen stands.** (Recorded because the ledger remembers everything.) | — |
 | 24 | Loot system | **Five-tier MMO/JRPG-style loot engine NOW** — commons: materials/gilt/cores/berries; rare+: better cores, reserved rolls; epic/mythic: the good stuff. Payload classes `gear`/`technique`/`cosmetic` exist in schema but **fall back to rich salvage** until their host systems (hero gear, the forge, the ranch) ship. Structure now, payloads later. | P13 |
-| 25 | Temper v0 pull-forward | Meters ship NOW: faint→Wrath with **Shane's escalating ramp** (streak-based), wins/berries/rest→Bond, one muted temperament word (steady/devoted/rancorous/fervent), zero combat effect. **The teeth stay Arc D** (P20 = Temper's teeth: Wrath chip-damage + hero HP pool; P21 branching reads these histories). | P13, Arc D |
+| 25 | Temper v0 pull-forward | Meters ship NOW: faint→Wrath with **SwagLordPrime's escalating ramp** (streak-based), wins/berries/rest→Bond, one muted temperament word (steady/devoted/rancorous/fervent), zero combat effect. **The teeth stay Arc D** (P20 = Temper's teeth: Wrath chip-damage + hero HP pool; P21 branching reads these histories). | P13, Arc D |
 | 26 | Duel stakes | **Purse rides both ways** (stake = half purse, replaces the 10% wipe law for duels) + Wrath ramp on faints + **duel outcomes and contract faction-tags recorded to flags now** (rep effects wait for P15) + **rumor barks** — the world quietly keeps your record. | P12–P14 |
 | 27 | Wilds & learnsets | **Wilds (and corelocks) know every learnset move ≤ their level**; Lull→Lv6. Deep Hollow Lv9s arm up by design; the Slagling-vs-Fenlight trap gentles (~22% per P11 sim). Full misery re-sim in P12. | P12 |
 | 28 | Bleed × denial | **A denied action does not trigger Bleed's on-action bite** — locked engine law (a creature that never moved doesn't bleed for moving). | engine |
 | 29 | Charmed's debut | **The Ledger collector's Murkmaw** (post-boss threshold, override kit with *Gloam*) — a deliberate whisper: the Ledger holds what shouldn't leave the deep. Wild Murkmaw stays pure. | P12 |
-| 30 | The reports law | **Every phase ends with Code writing `reports/PXX_REPORT.md`, committed, before the tag.** Shane says "CC finished"; chat-side reads the report directly. Backfilled from P11 onward. | workflow |
+| 30 | The reports law | **Every phase ends with Code writing `reports/PXX_REPORT.md`, committed, before the tag.** SwagLordPrime says "CC finished"; chat-side reads the report directly. Backfilled from P11 onward. | workflow |
 
 **F10 session addendum — 2026-08-11 (the art spike + post-mega calls; implemented by `PHASE_ART_SPIKE_BUILD_PLAN.md`):**
 
@@ -283,11 +283,11 @@ Budget honesty: $0 (full local) to ~$15/mo (hosted RD/PixelLab convenience). Ver
 | 31 | Art style | **Mid-res pixel at NATIVE 48×48 on the locked palette** ("go with what you recommend," 2026-08-10) — pinned to the live `creature-*` texture keys so art swaps in with zero code changes. Law: `design/ART_STYLE_BIBLE.md`. | ART SPIKE, all art |
 | 32 | Art coverage | **One hero side-view battle sprite per species: 20 + the Barrow-King = 21** (code count of record; the "18" was slots, not forms). Authored facing RIGHT, enemy slot mirrored. Overworld stays procedural for now. | ART SPIKE |
 | 33 | Animation | **Static sprites + tween juice** (breath-bob, hit-shake, lunge, faint-crumble); no frame animation this milestone. | ART SPIKE, P31 |
-| 34 | Art rig | Machine scanned (Shane's ask): **RX 7900 XT/XTX 20–24GB, 7950X3D, 64GB — high-end but AMD.** Call: **hosted Retro Diffusion for the spike** (~$10–15/mo, cancel after; purpose model, palette-lock, zero setup) — local ComfyUI-on-ROCm stays the documented batch-scale option, decided at go/no-go. *(Chat rec under delegated authority; standing unless vetoed.)* | ART SPIKE |
+| 34 | Art rig | Machine scanned (SwagLordPrime's ask): **RX 7900 XT/XTX 20–24GB, 7950X3D, 64GB — high-end but AMD.** Call: **hosted Retro Diffusion for the spike** (~$10–15/mo, cancel after; purpose model, palette-lock, zero setup) — local ComfyUI-on-ROCm stays the documented batch-scale option, decided at go/no-go. *(Chat rec under delegated authority; standing unless vetoed.)* | ART SPIKE |
 | 35 | Duel tunes (B-1/2/3) | **Apply all three:** sellsword → Lv9/9 (≈74.2%), outrider → Lv9/8 (≈62.4%), collector → Lv14/12 (≈45.9%) — all measured in-band; kits/purses/prose unchanged. | spike Leg 0 |
 | 36 | The Ember wall (B-6) | **Item-lock the Barrow-King's chamber** — a flag + one refusal line ("Nothing you carry will help you here," veto-able), never his stats. All locked bars survive verbatim. | spike Leg 0, every gate boss |
 | 37 | The friend build (B-8) | **Ships double-clickable:** vite `iife` output + re-verify + re-zip. RUN-ME shrinks to one line. | spike Leg 0, P32 |
-| 38 | Roster field | **The things-over-animals bias is RETIRED** ("overly harsh" — Shane, 2026-08-11). Animal, insect, abstract, construct: all welcome for consideration; the grounded twist stays encouraged, optional. ROSTER §4 amended. | Arc C+ roster batches |
+| 38 | Roster field | **The things-over-animals bias is RETIRED** ("overly harsh" — SwagLordPrime, 2026-08-11). Animal, insect, abstract, construct: all welcome for consideration; the grounded twist stays encouraged, optional. ROSTER §4 amended. | Arc C+ roster batches |
 
 *B-4 disposition (no action, on record): the population reading of difficulty bands stands for now; F3/P15's sim widens to 8–12 archetype parties (reading 2); engine variance (reading 3) only ever with a full boss re-sim — effectively never. B-5 rides along: the sim gains a duo-Lv7 rung when P15's harness is touched.*
 

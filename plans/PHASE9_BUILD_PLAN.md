@@ -7,7 +7,7 @@ existing project. Builds on Phases 0–8.
 
 ## 0. Guardrails (unchanged, critical)
 - **Standalone project.** Work only inside `Creature Collector\` (the folder name stays
-  for now — renaming the directory is Shane's call, not yours). `design/` docs are
+  for now — renaming the directory is SwagLordPrime's call, not yours). `design/` docs are
   read-only. Ask before destructive ops. Grounded muted palette. Data-driven.
 
 ## 1. Goal
@@ -111,7 +111,7 @@ tune): common 60 · uncommon 30 · rare 9 · epic (deep Hollow only) ~10 within 
 **numens** naturally and doubting **the Calm** will hold; an old patron who was *"born in
 the Melancholy"*; a shaken miner: something in the deep Hollow **eats the lantern-light —
 even the barrow's dead won't go near it** (the Murkmaw hook); optionally a Wayfarer
-passing through. Write in-voice; Shane reviews tone in playtest.
+passing through. Write in-voice; SwagLordPrime reviews tone in playtest.
 
 ## 10. Acceptance criteria (done when…)
 - [ ] Title screen reads **SCORIA: What the War Left**; numen/Numinary/bind vocabulary live.

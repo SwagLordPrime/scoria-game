@@ -3,7 +3,7 @@
 **Doc status:** LIVING — one brief per shipping sprite. Obeys `ART_STYLE_BIBLE.md` (the law).
 **Coverage:** all **20 species in `src/data/creatures.js` + the Barrow-King = 21 sprites.**
 (The handoff said 18 — the roster's "18 slots" counted lines, not forms. Code is the count of record.)
-**Pipeline per numen:** batch 12–16 → Shane picks → downscale to 48×48 → re-index to declared ramps → cleanup → `art/creatures/<Key>.png`.
+**Pipeline per numen:** batch 12–16 → SwagLordPrime picks → downscale to 48×48 → re-index to declared ramps → cleanup → `art/creatures/<Key>.png`.
 
 ---
 

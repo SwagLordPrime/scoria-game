@@ -82,7 +82,7 @@ three options in `MEGA_BLOCKERS.md` **B-4**.
 | collector vs trio Lv10 | 30–55% | 62.4% | **+2** → 45.9% |
 
 §6 granted ±1 on the collector's levels expecting it to be enough; it isn't. All three are
-one word from Shane (`MEGA_BLOCKERS.md` B-1/B-2/B-3). The sim **flags** rather than fails
+one word from SwagLordPrime (`MEGA_BLOCKERS.md` B-1/B-2/B-3). The sim **flags** rather than fails
 these — the P11 convention for a number outside its target that the phase cannot close —
 but asserts the flagged set is *exactly* those three, so a new drift still fails.
 

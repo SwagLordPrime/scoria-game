@@ -43,7 +43,7 @@ tag now), story contracts, deposits/collateral, board randomization.
 | *(repeatable)* "Always more grass." | CULL | 8 route wilds, repeatable | 40 |
 
 Notices are the world's voice — write them like NAMES.md would: short, dry, a little
-wrong. Shane tone-reviews at playtest.
+wrong. SwagLordPrime tone-reviews at playtest.
 
 ## 4. Rumor barks (ledger #26 — the world notices you)
 A small keyed bark table for tavern patrons + the innkeep, read from flags: lost to the
@@ -73,7 +73,7 @@ back-to-back. ~8–10 lines total, in-voice.
 
 ## 7. THE MEGA-DAY CLOSE-OUT (after p14 is green — required)
 1. `npm run build` → confirm the static bundle boots (open `dist/index.html` via
-   preview) → zip as `builds/scoria-mercloop-{date}.zip` — **the friend build** (Shane
+   preview) → zip as `builds/scoria-mercloop-{date}.zip` — **the friend build** (SwagLordPrime
    hands this to playtesters; a private itch.io page can host it later).
 2. Write `reports/MEGA_REPORT.md`: the three-phase summary, every sim band vs target,
    all ⚠ flags + working names awaiting veto, `MEGA_BLOCKERS.md` contents if any, and a

@@ -72,7 +72,7 @@ materials and spare items at the sell column. Static stock v1. In-voice, terse.
 ## 6. Temper v0 (ledger #25 — meters and words, no teeth)
 - Per-creature `bond` 0–100, `wrath` 0–100, hidden `faintStreak`.
 - **Wrath:** on faint, `wrath += min(11, 3 + 2×faintStreak)`, `faintStreak++`. Streak
-  resets on a battle it survives (win, no faint). *The ramp is Shane's spec: gentle
+  resets on a battle it survives (win, no faint). *The ramp is SwagLordPrime's spec: gentle
   first, cruel if you keep letting it fall.*
 - **Bond:** +2 win-without-fainting · +3 hearth-berry (once per battle-or-rest window) ·
   hearth rest: +1 Bond, −1 Wrath (rest soothes).

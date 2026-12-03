@@ -10,7 +10,7 @@
 ---
 
 ## 1. Targets
-- **Full game: ~150 creatures** (Shane) — enough for 10 factions, 8 biomes, special areas,
+- **Full game: ~150 creatures** (SwagLordPrime) — enough for 10 factions, 8 biomes, special areas,
   and mythics. **North-star, built in BATCHES over time.** Honest scope: 150 is a full-gen
   count; the *design* scales via the pipeline, but **art + implementation is the real
   long-haul cost.** Does NOT bloat the demo.
@@ -43,8 +43,8 @@ builds that region → playtest → expand region by region. **Never design all 
 `Name · Type · Role · Biome(s) · Rarity · Base HP/Atk/Mag/Def/Spd · Starting moves ·
 Evolution (line + levels, or none) · Blurb (grounded-dark flavor)`
 
-**Design principle (Shane, AMENDED 2026-08-11 — ledger #38): the field is OPEN.** The
-old things-over-animals bias was overly harsh (Shane's word) and is retired. Animals,
+**Design principle (SwagLordPrime, AMENDED 2026-08-11 — ledger #38): the field is OPEN.** The
+old things-over-animals bias was overly harsh (SwagLordPrime's word) and is retired. Animals,
 insects, abstracts, constructs, amalgams, haunts, living objects, plants-that-move — all
 welcome for consideration. The grounded-dark twist (grafted, wrong, made-of-something)
 stays *encouraged wherever it makes a design stronger*, but a clean animal or insect that
@@ -64,8 +64,8 @@ catchable on the route BEFORE the Hollow. Rarity spread + a hidden chase.
 **Wild — ashen wastes (Ember-leaning; Bone fringe):**
 - **Ashwhelp** — Ember/Striker, common — NEW (see §6)
 - **Sporemote** — Bloom/Battle Mage, common, evolves Lv17 (gated past demo cap by design) —
-  SHANE (see §6)
-- **Ashcap** — Bloom/Warden, uncommon, BRANCHING line at Lv13 — SHANE (see §6)
+  SWAGLORDPRIME (see §6)
+- **Ashcap** — Bloom/Warden, uncommon, BRANCHING line at Lv13 — SWAGLORDPRIME (see §6)
 
 **Wild — Fell-Grass Route (the counters live here):**
 - Mireling — Bloom/Bruiser, common ✓ — *Barrow-King counter*
@@ -76,7 +76,7 @@ catchable on the route BEFORE the Hollow. Rarity spread + a hidden chase.
 **Wild — The Hollow (cave/barrow; Cinder/Tide):**
 - Marrowling — Cinder/Bruiser, common, evolves ✓
 - Sistern — Tide/Warden, uncommon ✓
-- **Borck** — Cinder/Warden, uncommon, evolves via the CAIRN PATH (post-V1) — SHANE (see §6)
+- **Borck** — Cinder/Warden, uncommon, evolves via the CAIRN PATH (post-V1) — SWAGLORDPRIME (see §6)
 - **Murkmaw** — Umbra/Trickster, epic — NEW (see §6) — *the hidden chase, deep Hollow; the
   game's first Umbra — the Maw's first whisper*
 
@@ -113,7 +113,7 @@ Stats are `HP/Atk/Mag/Def/Spd`.
   accelerates it; Temper flavors the emergence. Demo ships Borck as a plain strong
   catchable, evolution unwired — players will sense there's more to him. · *A skeleton that
   stopped being only bone. Stone grew into the gaps, and now it stands where it's told like
-  something quarried, not born.* (SHANE design · Claude numbers)
+  something quarried, not born.* (SWAGLORDPRIME design · Claude numbers)
   - **Dolmen** — Cinder/Warden · **44 / 13 / 4 / 19 / 3** · 4 slots (single-evo 3→4) · on
     evolving learns **Calcine** (self: cleanse ALL statuses + small heal — the earned
     signature). *Four legs of grave-stone, four arms of petrified marrow. It is not
@@ -125,7 +125,7 @@ Stats are `HP/Atk/Mag/Def/Spd`.
   **Mycolith** (demo-reachable post-boss); Wrath-first → **Pyrecap** (post-V1, with
   Temper). **No Bond branch — deliberate** (gaps in the possibility space are flavor). ·
   *A squat cap of gray flesh that grew where the burning stopped. It does not move out of
-  the way, because nothing has ever made it.* (SHANE design · Claude numbers)
+  the way, because nothing has ever made it.* (SWAGLORDPRIME design · Claude numbers)
   - **Mycolith** (neutral branch) — Bloom/Warden · **46 / 8 / 13 / 16 / 4** · learns
     Sporestorm (Bloom · magic · 8). *A standing stone that breathes. Travelers stack
     offerings at its base without knowing why.*
@@ -141,16 +141,16 @@ Stats are `HP/Atk/Mag/Def/Spd`.
   cloud slams as one body) · **evolves Lv17 → Mycelegion** — above the demo cap of 15 on
   purpose: ships in data, gates itself; players max a Sporemote, see it is *not done
   growing*, and carry the itch to the next region. · *Not one creature. A drift of spores
-  that votes.* (SHANE design · Claude numbers)
+  that votes.* (SWAGLORDPRIME design · Claude numbers)
   - **Mycelegion** — Bloom/Battle Mage · **40 / 13 / 15 / 9 / 8** · 4 slots · learns
     Sporestorm. *Enough of them, for long enough, and the drift agrees on a shape. It is
     very large, and it is still deciding.*
 
-## 7. Faction starters — one per faction, 3 offered at start (LOCKED, Shane confirmed)
-**LOCKED (Shane):** every faction has a "starter"-grade representative creature (**10
+## 7. Faction starters — one per faction, 3 offered at start (LOCKED, SwagLordPrime confirmed)
+**LOCKED (SwagLordPrime):** every faction has a "starter"-grade representative creature (**10
 total**), and **only 3 of the 10 are offered as options at the start of the game.**
 
-**SHAPE (LOCKED with Shane):**
+**SHAPE (LOCKED with SwagLordPrime):**
 - **The offered trio is FIXED = the existing starter triangle:** Slagling (Forge/Ember) ·
   Staticur (**Remnant**/Gale) · Marrowling (Bone/Cinder), offered at the Emberfall
   tavern (in-fiction: three salvaged cores a handler stakes greenhorn mercs; the grafted
@@ -172,7 +172,7 @@ total**), and **only 3 of the 10 are offered as options at the start of the game
 **Open:** rep thresholds; when the starter-select scene gets built.
 
 ## 8. Status & next
-- ✅ **DEMO ROSTER COMPLETE (movement 3 ✓)** — all 18 slots specced in §5–§7; Shane's 3
+- ✅ **DEMO ROSTER COMPLETE (movement 3 ✓)** — all 18 slots specced in §5–§7; SwagLordPrime's 3
   (Borck, Ashcap, Sporemote) and Claude's 4 (Ashwhelp, Snarebriar, Fenlight, Murkmaw) all
   landed; Borck's Cairn Path locked.
 - **Movement 4 — official names** is the last world-pass piece (see STORY_AND_WORLD §10).

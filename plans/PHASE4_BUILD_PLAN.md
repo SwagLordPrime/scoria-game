@@ -44,7 +44,7 @@ draining life.
 - **HP 75, Atk 13, Def 9, Spd 4** (low Spd so the player usually acts first — they'll need it).
 - **Moves:** *Marrow Drain* (Cinder, power 7); *Grave Sunder* (Neutral, power 6). Both
   trigger Lifedrain.
-- HP 75 is Shane's call — keep it. If the fight needs tuning, adjust Atk and/or the drain
+- HP 75 is SwagLordPrime's call — keep it. If the fight needs tuning, adjust Atk and/or the drain
   fractions slightly, not HP, unless simulation shows HP must move.
 
 ### Design intent (pin this — tune until true)

@@ -1,11 +1,11 @@
 # SCORIA: What the War Left — Art Style Bible
 
-**Doc status:** LAW once Shane approves — the F10 deliverable (ROADMAP §6, ledger #3, #31–33)
+**Doc status:** LAW once SwagLordPrime approves — the F10 deliverable (ROADMAP §6, ledger #3, #31–33)
 **Feeds:** `PHASE_ART_SPIKE_BUILD_PLAN.md` · `design/ART_PROMPT_SHEET.md` (the per-numen briefs)
 **Companions:** `src/data/palette.js` (the single source of truth for color) · `WORLD_AND_CREATURES.md` §1 (the world's look)
 
 > Every sprite that ships passes this bible. AI generates,
-> **Shane curates** — the pipeline is batch → pick → re-index → clean → drop-in.
+> **SwagLordPrime curates** — the pipeline is batch → pick → re-index → clean → drop-in.
 > A sprite that violates a LAW line gets fixed or killed, never shipped "close enough."
 
 ---
@@ -138,7 +138,7 @@ un-cleaned upscale mush · human figures · symmetric perfection · two emissive
 
 ## 8. Pipeline & rendering integration (the contract with the code)
 
-1. Generate per the prompt sheet (batch 12–16 per numen) → **Shane picks** 1–3 candidates.
+1. Generate per the prompt sheet (batch 12–16 per numen) → **SwagLordPrime picks** 1–3 candidates.
 2. Downscale/redraw to native 48×48; **re-index to the sprite's declared ramps** (§3).
 3. Cleanup pass: outline integrity, margin check, baseline, shadow, silhouette test.
 4. Save `art/creatures/<SpeciesKey>.png` (exact keys in the prompt sheet) — the spike's

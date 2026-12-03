@@ -69,7 +69,7 @@ is the general one: a row that only tests the early-return path is not testing t
 **3. The bark rules starve the tail of the list.** "Priority-ordered" plus "never
 back-to-back" means that with several conditions true, the top **two** alternate forever and
 the lower keys never fire. That is a faithful reading of §4 and it ships as specced — but if
-Shane wants the whole table heard, the rule wants to be *least-recently-said among eligible*
+SwagLordPrime wants the whole table heard, the rule wants to be *least-recently-said among eligible*
 instead of *highest-priority-not-last*. One line in `systems/barks.js`. Noted, not changed.
 
 **4. The economy-with-board band holds, but §5's yardstick was the wrong number.** The
@@ -81,7 +81,7 @@ to **1.57×** — the locker stays a real decision. Reported both ways.
 
 **5. The Hollow notice is deliberately untagged.** §3's table tags four notices and leaves
 the standing Hollow one blank, so it ships blank — but its own P9 text says "Payment on the
-Bone's word." One word from Shane if it should record `bone`. Left alone rather than guessed
+Bone's word." One word from SwagLordPrime if it should record `bone`. Left alone rather than guessed
 at, since a wrong tag seeds wrong reputation in P15.
 
 ## Numbers of record
@@ -108,7 +108,7 @@ Ossclad. **Zero console errors throughout.**
 ## ⚠ Working names awaiting veto
 
 - The seven notice titles and all their prose — new this phase, and the most tone-sensitive
-  text in the build. §3 says Shane tone-reviews at playtest.
+  text in the build. §3 says SwagLordPrime tone-reviews at playtest.
 - The nine bark lines, same.
 - Standing: Gloam · hearth-berry · Ruel · Kest · the item and material names · Marga ·
   Brann · Vess · Tam · Undertoll · Lull · Concuss.

@@ -2,8 +2,8 @@
 
 **Read first:** `ROADMAP.md` §6 + §9 ledger (#31–37), `design/ART_STYLE_BIBLE.md` (the law),
 `design/ART_PROMPT_SHEET.md`, `reports/MEGA_BLOCKERS.md` (B-1/2/3, B-6, B-8 — resolved by
-Shane 2026-08-11), `reports/MEGA_REPORT.md`. Builds on 0–14.
-**Shape:** Legs 0–1 are **Claude Code work**. Legs 2–3 are **Shane + chat** (art generation
+SwagLordPrime 2026-08-11), `reports/MEGA_REPORT.md`. Builds on 0–14.
+**Shape:** Legs 0–1 are **Claude Code work**. Legs 2–3 are **SwagLordPrime + chat** (art generation
 and curation — no Code session). Gate between every leg.
 
 ## 0. Guardrails (standing)
@@ -12,7 +12,7 @@ flag + a line, never touches stats). Battle-only status semantics locked. Report
 Code legs end with `reports/ART_SPIKE_REPORT.md` (Leg 0 findings + Leg 1 findings, one
 report). Blockers → ask, don't guess. Commit per leg.
 
-**CC prompt (Shane pastes):** *"Read PHASE_ART_SPIKE_BUILD_PLAN.md in full and execute
+**CC prompt (SwagLordPrime pastes):** *"Read PHASE_ART_SPIKE_BUILD_PLAN.md in full and execute
 Legs 0 and 1 only. design/ is read-only; the Barrow-King's stats are LOCKED; ask rather
 than guess. End with reports/ART_SPIKE_REPORT.md, commit per leg, tag per §1/§2."*
 
@@ -20,7 +20,7 @@ than guess. End with reports/ART_SPIKE_REPORT.md, commit per leg, tag per §1/§
 
 ## 1. LEG 0 — the mega-day patch (Code, small; tag `p14-patch`)
 
-Three resolved blockers, all measured in `MEGA_BLOCKERS.md`; numbers are Shane's word
+Three resolved blockers, all measured in `MEGA_BLOCKERS.md`; numbers are SwagLordPrime's word
 (2026-08-11, ledger #35–37):
 
 1. **B-1 — the sellsword** (`data/corelocks.js`): duo → **Lv9/Lv9**. Expected band
@@ -32,7 +32,7 @@ Three resolved blockers, all measured in `MEGA_BLOCKERS.md`; numbers are Shane's
 4. **B-6 — item-lock the gate chamber** (ledger #36): one flag on the boss def (e.g.
    `noItems: true` on `data/bosses.js` BarrowKing — a FLAG, not a stat) + the battle
    Item action refuses during that fight with one in-voice line — working text:
-   *"Nothing you carry will help you here."* (Shane veto-able, one-line change). Wipe/
+   *"Nothing you carry will help you here."* (SwagLordPrime veto-able, one-line change). Wipe/
    stake laws untouched; items work everywhere else.
 5. **B-8 — the double-click build** (ledger #37): `vite.config.js` →
    `build: { rollupOptions: { output: { format: 'iife' } }, modulePreload: false }`.
@@ -70,7 +70,7 @@ appear; delete the PNG → procedural returns; console clean both ways; full sim
 still green (rendering touches no combat math — prove it by running it).
 Commit, tag **`art-spike`**, write `reports/ART_SPIKE_REPORT.md` (Leg 0 + Leg 1).
 
-## 3. LEG 2 — the generation spike (Shane + chat; no Code)
+## 3. LEG 2 — the generation spike (SwagLordPrime + chat; no Code)
 
 **Rig (ledger #34):** hosted **Retro Diffusion** (~$10–15 one month, cancel after) —
 purpose-built pixel model, native small-canvas output, palette-lock, background removal.
@@ -88,24 +88,24 @@ subscription chafes — decided at the go/no-go, not before.
 **Per numen (prompt sheet order of operations):**
 1. Generate 12–16 with the sheet's prompt + shared blocks, palette-lock on
    `design/scoria-palette.png`.
-2. **Shane picks** 1–3 keepers (silhouette test first — flood-fill rule, bible §4).
+2. **SwagLordPrime picks** 1–3 keepers (silhouette test first — flood-fill rule, bible §4).
 3. Downscale/redraw to 48×48 · re-index to the declared ramps · cleanup (outline, 2px
    margin, baseline y≈42, baked shadow ~30% alpha). Tooling: Aseprite (~$20, the right
-   tool) or Photopea (free) — Shane's call.
+   tool) or Photopea (free) — SwagLordPrime's call.
 4. Drop into `art/creatures/` → `npm run dev` → see it live in a battle.
 
 **Chat-side support:** prompt surgery per batch, palette-swatch fixes, and honest
 "this violates the bible §N" reads on candidates. Budget honesty: expect 2–3 batch
 rounds per numen before a keeper; that's normal, not failure.
 
-## 4. LEG 3 — go/no-go (Shane's call, recorded to the ledger)
+## 4. LEG 3 — go/no-go (SwagLordPrime's call, recorded to the ledger)
 
 **GO means all of:**
 - [ ] All three sprites pass the bible's three tone tests + silhouette test, in-game.
 - [ ] They read as ONE game (the consistency question — the whole point of the law).
 - [ ] They sit next to procedural neighbors without clashing (mixed roster is the
       reality until batches finish).
-- [ ] The per-numen effort was tolerable (Shane's patience is the real budget).
+- [ ] The per-numen effort was tolerable (SwagLordPrime's patience is the real budget).
 
 **On GO:** batch the remaining 18 via the prompt sheet as ride-along "art batch"
 sessions (5–7 numens each, starters → route wilds → Hollow → boss), then Arc G pulls

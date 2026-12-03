@@ -1,4 +1,4 @@
-# MEGA-DAY BLOCKERS — questions for Shane
+# MEGA-DAY BLOCKERS — questions for SwagLordPrime
 
 Opened 2026-08-10 during the P12 → P13 → P14 mega-session. Each entry is something the
 build could not settle inside its own authority. Nothing here was guessed at; where a
@@ -174,7 +174,7 @@ meant to notice them changing rather than watch them tick). Recording it because
 these meters, and "a full demo playthrough never sees the word change" is a design fact
 worth knowing before the teeth go on. If the words should land inside a demo, the lever is
 the accrual constants — which **are** in this session's authority, and were deliberately
-left at Shane's spec values.
+left at SwagLordPrime's spec values.
 
 ---
 

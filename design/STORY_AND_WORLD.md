@@ -19,7 +19,7 @@ brokered by subduing the numens**: the mass binding of the world's living powers
 cores, trading caged divinity for **power, security, and comfort.** The uneasy peace IS the
 cage-economy; civilization's lights are the terms of the armistice. Commonfolk don't even
 call it a peace — war was the weather of generations, so a stretch without it is simply
-**"the Calm"** *(Shane's coin)*. And now war is on the
+**"the Calm"** *(SwagLordPrime's coin)*. And now war is on the
 horizon again. In this world, **numens are typed living power**: bound into salvaged
 containment cores, they run what remains of civilization. The world is a fragile order
 built on cages of captive power — **and the order and the cages are the same thing.**
@@ -60,7 +60,7 @@ they stoke war not just for profit but because *endless war serves the summoning
   beginning, death that is also new life. Its signature: it **feeds from shadow**, pulling
   things *in* from the dark beneath it (and so do its cultists' creatures). A hungry
   shadow-god, kept mostly a whisper — mystery over a named cartoon demon.
-- **The Black Feast (cult)** *(renamed from "the Unmade" — Shane's coin, 2026-07-10; formal
+- **The Black Feast (cult)** *(renamed from "the Unmade" — SwagLordPrime's coin, 2026-07-10; formal
   register "the Order of the Black Feast"):* they are **NOT deceived** — that's the horror. They *understand*
   the Maw and *want* it; they believe they'll be **transformed anew**, and offer their own
   creatures gladly to the same fate. Their belief is the dark inversion of the world's core
@@ -74,7 +74,7 @@ they stoke war not just for profit but because *endless war serves the summoning
 **The spine:** the Ledger is the Maw's instrument; the coming war is *designed.* The player
 tangles with the Ledger for most of the game, then uncovers the cult behind it.
 
-### 3c. The Founder — the war's buried origin (Shane, 2026-07-10)
+### 3c. The Founder — the war's buried origin (SwagLordPrime, 2026-07-10)
 The endless war was not fate. **Centuries ago — chronicles disagree; hundreds of years,
 maybe a thousand — an old wardog of immense wealth, power, and intelligence grew BORED of
 the peace of his age.** He craved a life of war, and he was capable enough to buy one. His
@@ -82,7 +82,7 @@ engineering of grievances, borders, and cages **triggered the war** whose wrecka
 Scoria. Commonfolk "no longer remember how it started" (§1) because the start was one
 man's appetite, carefully hidden.
 
-**LOCKED (Shane, 2026-07-10 — "the strong one, A"):**
+**LOCKED (SwagLordPrime, 2026-07-10 — "the strong one, A"):**
 - **He founded the Obsidian Ledger.** The black book began as HIS accounting of a purchased
   war; the syndicate is the oldest because it is his.
 - **The Maw found him first.** Peace starves the Maw; one bored soldier's craving was the
@@ -121,13 +121,13 @@ release blocker.
 Each faction has a **signature creature theme** (not exclusive). Exact element-mapping is a
 roster-plan task (movement 3). Stance toward the coming war and the Maw noted.
 
-**Shane's original five:**
+**SwagLordPrime's original five:**
 1. **The Forge (Ember)** — iron pragmatists; military-industrial might; honor-in-strength;
    furnaces & war-frames. *Likely first mover in the war.* Leader: a hard, respected war-smith.
 2. **The Arcane (Gale)** — proud aristocrat-scholars of storm-magic in old keeps; arrogant,
    secretive, hungry for forbidden knowledge → **the cult's easiest corruption target.**
    Leader: an aloof archmage-lord.
-3. **The Bone (Cinder)** *(settled from "Blight/Bone" — Shane, 2026-07-10)* — grim, patient
+3. **The Bone (Cinder)** *(settled from "Blight/Bone" — SwagLordPrime, 2026-07-10)* — grim, patient
    tenders of the dead; feared & reclusive — **but NOT the villains** (deliberate
    subversion: the creepy death-faction is innocent; the smiling cult is the rot). The
    **Barrow-King** haunts their edgelands. Leader: a somber warden.
@@ -173,14 +173,14 @@ Concord try to hold the roads and the peace as it all frays. A tinderbox of tent
 alliances — exactly what the Black Feast needs to shatter into war.
 
 ## 7. The sequel seam (TABLED — not this game)
-Shane's army/tactics vision — recruit/raise/gear/deploy troops (each a person + a creature,
+SwagLordPrime's army/tactics vision — recruit/raise/gear/deploy troops (each a person + a creature,
 XCOM/Fire-Emblem/Lost-Eidolon style), capture bases, reunlock the world by conquest or
 alliance — is **a whole second game**, not a mode. **Every ending of this game lands on the
 war reigniting**, which is the perfect sequel hook: Game 2 is *the war itself*, carrying
 forward the player's save, creatures, and allegiance. **Tabled** until this game is done and
-Shane has completed a playthrough. Recorded so it isn't lost.
+SwagLordPrime has completed a playthrough. Recorded so it isn't lost.
 
-## 8. Storytelling philosophy (canon — Shane)
+## 8. Storytelling philosophy (canon — SwagLordPrime)
 **Mystery over hand-holding.** The game does NOT walk the player through every faction's
 ideology or explain the ending. The player **infers** — from how a faction's creatures
 behave, what they read and overhear, the contracts they take, who they fight and why. Not
@@ -194,14 +194,14 @@ and the **Remnant** are scattered in the war's scarred margins (dead zones, forb
 test-sites). **Key adjacencies / flashpoints:** the **Forge↔Choir** border (two visions of
 technology glaring across a line) and the **Forge↔Bone frontier.** (Visual: `world_map.html`.)
 
-**Starting point — the tavern (Shane):** the adventure begins in a **tavern in Emberfall**,
+**Starting point — the tavern (SwagLordPrime):** the adventure begins in a **tavern in Emberfall**,
 a hardscrabble frontier town on the Forge/Bone border — the merc's natural origin
 (contract board, rumor mill, first crew). The player starts a nobody, takes a first
 contract, gets their starter, and heads out the **Fell-Grass Route** toward **The Hollow**
 (Bone edgelands; the Barrow-King). This IS the demo already built — now with a place in
 the world and a reason to walk out the door.
 
-**Terrain & landmarks (the wild between the strongholds — Shane + Claude):** the factions
+**Terrain & landmarks (the wild between the strongholds — SwagLordPrime + Claude):** the factions
 are **strongholds scattered across a wilderness**; the space between is where a merc lives,
 and where exploration/wild creatures/secrets happen. The *vocabulary* is locked; the
 *specific* geography of each region is drawn **per-region as we build it** (Pallet Town, not

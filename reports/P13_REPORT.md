@@ -56,7 +56,7 @@ tuned, and every one of them resolves to a rich salvage bundle and a line that p
 without explaining. Their host systems were not built, as instructed.
 
 **Temper v0** (§6, ledger #25). Bond, Wrath and a hidden faint streak on every creature,
-persisted in v5. The ramp is Shane's spec exactly — **3, 5, 7, 9, 11, 11…** — and a battle
+persisted in v5. The ramp is SwagLordPrime's spec exactly — **3, 5, 7, 9, 11, 11…** — and a battle
 survived resets the streak, so it measures a *run* of neglect rather than a lifetime total.
 One muted word in the party panel is the only place any of it surfaces. Grep-proven to have
 **no teeth**: `combat.js`, `status.js` and `progression.js` do not contain the word.
@@ -75,7 +75,7 @@ stops being a stall-loss on two deep salves. §7 named price/stock as the lever,
 measurement says **price cannot reach this**: price changes how many laps precede the
 fight, never the fight. The 1-salve row (added beyond §7's three budgets precisely to ask
 this) also rules out a per-battle cap of 1. Recommended fix is an **item-lock on the gate
-chamber** — one flag, thematically strong, every bar survives. Shane's call:
+chamber** — one flag, thematically strong, every bar survives. SwagLordPrime's call:
 `MEGA_BLOCKERS.md` **B-6**, with the full table.
 
 **3. Temper's first word is exactly 25 clean wins away.** Bond +2 per clean win against a

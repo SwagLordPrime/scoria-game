@@ -54,7 +54,7 @@ see**, because no sim can instantiate a Phaser scene. Both fixed, both now cover
 | Bark priority + no repeat (P14 §5) | both | **both**, all five keys reachable | ✅ |
 
 **Score: 18 bands hit, 5 flagged** — and every flag has a measured fix waiting on one word
-from Shane.
+from SwagLordPrime.
 
 ---
 
@@ -74,7 +74,7 @@ recommendation carries the measurement.
 | **B-7** | Temper's first word is **exactly 25 clean wins** out; a demo playthrough may never see it change | calibration |
 | **B-8** | **The friend build will not run by double-clicking** — ES-module bundle, `file://` CORS. Mitigated with a RUN-ME; the real fix is one line of vite config | one line + a re-verify |
 
-**If Shane only reads two: B-4 and B-6.** Both are "the design says X, and the measurement
+**If SwagLordPrime only reads two: B-4 and B-6.** Both are "the design says X, and the measurement
 says X cannot be true as written" — and both were anticipated by the plans themselves, which
 is why they were flagged rather than improvised around.
 
@@ -91,7 +91,7 @@ The Ledger collector is deliberately **unnamed** — the Ledger does not introdu
 **Standing from earlier phases:** Marga · Brann · Vess · Tam · Undertoll · Lull · Concuss.
 
 The contract and bark prose is the most tone-sensitive text in the build and P14 §3 says
-Shane tone-reviews it at playtest. All of it is one-line data changes.
+SwagLordPrime tone-reviews it at playtest. All of it is one-line data changes.
 
 ---
 

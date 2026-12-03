@@ -63,7 +63,7 @@ Stats are HP/Atk/Mag/Def/Spd · Gale/Striker both stages · single-evolution lin
   **Deadband Howl** — Gale · physical · 8 (Kiln Burst-tier signature). Both **status-free
   by design** — starter damage kits stay clean so the boss-sim bands hold (the Phase-6/7
   discipline). Move names are ⚠ NOT LOCKED — flag them in the completion report for
-  Shane's veto; build with these, renaming is a one-line data change.
+  SwagLordPrime's veto; build with these, renaming is a one-line data change.
 - **Sprites (grounded palette, dread not gore):**
   - *Staticur:* quadruped dire-wolf silhouette; cracked visor slit over the eyes leaking a
     thin light; hackles of sparking wire; one stance-twitch feel in the pose (a frame
@@ -87,7 +87,7 @@ Two greenhorn NPCs present in the tavern from New Game. After the pick, each cla
 leftover core (deterministic: the eager one grabs first by list order of what remains).
 
 - **Rival A — the eager one** (warm foil; romanticizes the merc life). Working name
-  **Brann** — ⚠ NOT LOCKED, Shane vetoes/coins.
+  **Brann** — ⚠ NOT LOCKED, SwagLordPrime vetoes/coins.
 - **Rival B — the flinty one** (transactional; the Ledger-drift candidate for Acts 1+).
   Working name **Vess** — ⚠ NOT LOCKED.
 - 1–2 lines each at claim + 1 ambient line if talked to after. In-voice, short, zero
@@ -144,4 +144,4 @@ to verify it's present but not degenerate:
 *Chat-side collaborator (design) is on call. Flag ambiguity rather than guessing —
 especially the Staticur band tuning, anything that would tempt touching boss numbers, and
 the inspect-card UI shape. Name slates (Marga/Brann/Vess, Static Lash/Deadband Howl) ship
-as working names; Shane vetoes at playtest.*
+as working names; SwagLordPrime vetoes at playtest.*

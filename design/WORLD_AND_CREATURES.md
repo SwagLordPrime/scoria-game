@@ -2,7 +2,7 @@
 
 **Doc status:** LIVING creative bible — supplements `DESIGN_OVERVIEW.md` (swept 2026-07-10: SCORIA names — see `NAMES.md`)
 **Last updated:** 2026-07-10 (the sweep)
-**Authorship model:** Collaborative. Some creatures are Shane's exclusive calls, some
+**Authorship model:** Collaborative. Some creatures are SwagLordPrime's exclusive calls, some
 Claude's, most a back-and-forth. Authorship noted per entry where it matters.
 
 > This file is the source of truth for world
@@ -11,7 +11,7 @@ Claude's, most a back-and-forth. Authorship noted per entry where it matters.
 
 ---
 
-## 1. World identity (Shane's vision, this session)
+## 1. World identity (SwagLordPrime's vision, this session)
 
 **The pitch:** a grounded, quietly dark world of **techno-organic decay laced with
 fantasy and old magic.** Not a bright pastoral meadow — a post-war landscape where dead
@@ -26,7 +26,7 @@ castles, old magic, arcane and eldritch aspects all belong.
 
 ---
 
-## 2. The premise & structure (Shane's idea — and it's the game's backbone)
+## 2. The premise & structure (SwagLordPrime's idea — and it's the game's backbone)
 
 **Premise:** *post-war, an uneasy attempt at peace.* Different **factions** each hold
 their own territory. The war left the world littered with machines and bone; now
@@ -61,27 +61,27 @@ piece points somewhere.
 
 ## 3. The three starters — LOCKED
 
-All three came from Shane. Typed into our wheel they form a perfect, moodier-than-classic
+All three came from SwagLordPrime. Typed into our wheel they form a perfect, moodier-than-classic
 triangle: **Mech (Ember) › Cyber (Gale) › Skeleton (Cinder) › Mech.** Clean
 rock-paper-scissors, no dead types, and fire/storm/bone fits the grounded-dark tone far
 better than classic fire/water/grass.
 
 ### �​ Mech — "the war-frame" · Ember / Bruiser
-*(Shane's concept, Claude fleshing.)* Salvaged war-frame on a burning core — rusted,
+*(SwagLordPrime's concept, Claude fleshing.)* Salvaged war-frame on a burning core — rusted,
 mismatched plating, furnace-glow bleeding through the seams, heavy thrum. Scavenged and
 scorched, never shiny. Tanky frontline that grows into a monster.
 - **Evo line:** Slagling → Forgewrought → Warkiln
   (molten scrap-frame → armored biped → hulking siege-furnace, chest like an open kiln)
 
 ### �​ Cyber wolf — "the corrupted beast" · Gale / Striker
-*(Shane's exclusive design: it's a **dire wolf**.)* A dire-wolf frame grafted with dead,
+*(SwagLordPrime's exclusive design: it's a **dire wolf**.)* A dire-wolf frame grafted with dead,
 **parasitic, broken** tech — cracked visor over the eyes, hackles of exposed sparking
 wire, twitching on a bad signal. The tech is malfunctioning, not sleek. Fast, fragile,
 hits like a discharge — glass cannon.
 - **Evo line:** Staticur → Voltwraith
 
 ### �​ Skeleton — "the reassembler" · Cinder / Bruiser
-*(Shane's concept, "you saw the vision.")* Not a goofy cartoon skeleton — a grim thing
+*(SwagLordPrime's concept, "you saw the vision.")* Not a goofy cartoon skeleton — a grim thing
 that's been reassembling itself for a long time, accreting bone, armor, and a fused
 weapon as it grows. Drains life as it fights.
 - **Evo line:** Marrowling → Ossclad → Bonemarch
@@ -92,8 +92,8 @@ weapon as it grows. Drains life as it fights.
 
 ## 4. Evolution — designed now, mechanic is post-V1
 
-Shane sees all three starters **evolving** (bigger / cooler / more armored). We've
-designed the lines above. Per Shane: *"it's ok if it works later."*
+SwagLordPrime sees all three starters **evolving** (bigger / cooler / more armored). We've
+designed the lines above. Per SwagLordPrime: *"it's ok if it works later."*
 → **Decision:** evolution lines are canon; the evolution **mechanic ships post-V1.** V1
 uses base forms only.
 
@@ -106,7 +106,7 @@ uses base forms only.
 - **Swap in battle:** costs your turn (the core tactical tension).
 - **Working V1 assumptions (confirm as we build):** single type per creature; fixed
   movesets (no move-learning in V1).
-- **Progression — Path 3 (Shane's call):** team-building **now** — the player gets stronger
+- **Progression — Path 3 (SwagLordPrime's call):** team-building **now** — the player gets stronger
   by catching a diverse, well-typed roster and mastering the wheel, NOT by grinding
   levels. Level is cosmetic in V1. A real **leveling/XP system** (stat growth on level-up,
   XP from battles, possibly move-learning) is canon but its **own dedicated later phase** —
@@ -114,14 +114,14 @@ uses base forms only.
 
 ---
 
-## 6. The containment core — living power (Shane's canon, this session)
+## 6. The containment core — living power (SwagLordPrime's canon, this session)
 
 **What you catch creatures with, and what it MEANS.** No "Poké Balls" — that would
 shatter the grounded tone. Instead: a **salvaged containment core** — a rune-etched
 canister of war-scrap repurposed with old magic. You weaken a wild creature, then bind
 it into the core (tech + arcane in one object, tying the machines and the magic together).
 
-**The idea that reframes the whole premise (Shane):** the cores are *how the world is
+**The idea that reframes the whole premise (SwagLordPrime):** the cores are *how the world is
 (partially) powered.* A creature bound in a core is a **living power source**, and what
 it yields **depends on its type** — an Ember creature runs a furnace/forge hot, a Gale
 creature drives things that move or spark, Tide/Cinder each give different power. The
@@ -141,15 +141,15 @@ typed living power" is now part of the world's premise.
 
 ## 7. Player as combatant — RPG gear (canon; mechanic post-V1)
 
-Shane wants the **player to be an active combatant**, not an invisible hand — an
+SwagLordPrime wants the **player to be an active combatant**, not an invisible hand — an
 RPG-style character who **equips gear** and fights alongside their creatures (SMT/Persona
-flavor, fits Shane's taste). Canon for the world; the **mechanic is post-V1** (real
+flavor, fits SwagLordPrime's taste). Canon for the world; the **mechanic is post-V1** (real
 scope). Consequence for design: the "trainer" is a *character with a kit*, and eventual
 enemy "faction leaders" are too.
 
 ## 8. Stakes & mortality (canon; post-V1)
 
-Shane wants **real stakes — a creature's life can be permanently lost — but ONLY at
+SwagLordPrime wants **real stakes — a creature's life can be permanently lost — but ONLY at
 climactic/intense moments** (e.g. immediately before a major boss), and **always with
 advance warning to the player.** NOT global permadeath in routine fights.
 
@@ -181,13 +181,13 @@ that Marrowling crawls from. Ancient, buried, dreadful (grounded folklore dread,
 - **Stats (starting, tunable):** HP 75, Atk 13, Def 9, Spd 4; moves *Marrow Drain*
   (Cinder, 7) and *Grave Sunder* (Neutral, 6), both trigger drain. Full build spec:
   `PHASE4_BUILD_PLAN.md`.
-- **Naming:** named by Claude at Shane's request. *'Fleshrender'* was rejected — flesh
+- **Naming:** named by Claude at SwagLordPrime's request. *'Fleshrender'* was rejected — flesh
   imagery misfires on a bone creature and tips into the edgelord register we ruled out.
   Reserve alts: *Gravemarrow*, *Hollowmarch*.
 
 ## 10. Progression, XP & faction alignment (canon)
 
-Path 3's leveling system is the **next build phase**. Shane's calls:
+Path 3's leveling system is the **next build phase**. SwagLordPrime's calls:
 
 - **Shared XP.** The whole party levels together (no babysitting a single creature) —
   keeps a diverse bench viable, on-theme for a collector. *Working default (confirm in
@@ -197,7 +197,7 @@ Path 3's leveling system is the **next build phase**. Shane's calls:
 - **Move-learning at set levels: YES, but a LATER phase.** One system at a time — this
   phase is levels + XP + stat growth only; movesets stay fixed (2 moves) for now.
 
-### Level cap gated by milestones — the "badge" equivalent (Shane's key idea)
+### Level cap gated by milestones — the "badge" equivalent (SwagLordPrime's key idea)
 Creatures level only up to a **cap**, and the cap is raised by clearing progression gates
 — this game's version of a gym badge. **In the full game, that gate is defeating a
 faction's LEADER — OR, if the player chooses to ALIGN with that faction, defeating the
@@ -212,7 +212,7 @@ post-V1.**
 - **V1 mapping:** the only V1 gate is the **Barrow-King**, so it stands in as V1's
   cap-raising milestone. Build the cap as **milestone-driven** (a cap value raised by a
   cleared-gate flag) so faction leaders/rivals slot into that same mechanism later.
-- **Numbers (Shane):** V1 level **cap 15**; the Barrow-King sits at **~level 18** — it
+- **Numbers (SwagLordPrime):** V1 level **cap 15**; the Barrow-King sits at **~level 18** — it
   out-levels the player's cap on purpose, reinforcing that **type beats levels.**
 - **⚠ Consequence:** adding leveling changes ALL combat math, so the **Barrow-King must be
   re-tuned / re-simmed** under leveling to preserve its verified intent (Ember-only loses,
@@ -244,7 +244,7 @@ Independent, so a creature can be high **both** (a loyal berserker).
   erodes it. (Needs only Bond/Wrath tracking + a hero HP pool — decoupled from the full
   gear/hero-combatant pillar.) The savage path is stronger but bites the hand that holds it.
 
-### 11.2 Branching evolution — the first-evo race (Shane's model)
+### 11.2 Branching evolution — the first-evo race (SwagLordPrime's model)
 At the **first evolution**, the branch is decided by **which condition crosses its
 threshold FIRST** as the creature reaches evolution level:
 - **Bond** first → **Bond branch** (serene, protective form)
@@ -266,7 +266,7 @@ hidden branch or secret final form. Seeds: mech's furnace **Overload**, wolf's p
 - **Innate:** learned automatically at **set levels** (Pokémon-style; the creature's nature
   emerging as it grows).
 - **Forged:** **crafted** into a creature at the ranch **forge** using materials ranging
-  **common → mythic**, scaled to the move's power/rarity (Shane). Deeper than a TM; an
+  **common → mythic**, scaled to the move's power/rarity (SwagLordPrime). Deeper than a TM; an
   economy sink; on-theme (you *forge* a move in, you don't teach it). Full forge mechanic
   TBD when the ranch/economy exist.
 - **Slot caps (LOCKED):** 3-stage line **2 → 3 → 4**; single-evolution (2-stage) **3 → 4**;
@@ -283,7 +283,7 @@ Stat **jump** (each stage has its own higher base stats; level-scaling applies o
   built later.)*
 - **Starters get a passive LINE** that evolves with them. Only creatures where it fits get
   passives.
-- **The exception faction (Shane):** ONE type/faction has **no passives**, compensating via
+- **The exception faction (SwagLordPrime):** ONE type/faction has **no passives**, compensating via
   raw stats / typing / movepool — a deliberate identity. Should be a **non-starter type**
   (Tide or Bloom) so starters keep their passive lines; exact faction chosen in the world pass.
 
@@ -299,7 +299,7 @@ forge + economy, a status framework, a hero HP pool). So:
 
 ## 12. The Ranch — the player's haven (north-star pillar)
 
-**Shane's vision (a capstone pillar):** the player earns and builds their own base — a
+**SwagLordPrime's vision (a capstone pillar):** the player earns and builds their own base — a
 **creature ranch** — that serves as their **"haven in the hellscape."** The emotional
 anchor of the game: a warm, safe, cared-for home that contrasts the grounded, war-scarred
 world outside. The hellscape hits harder *because* you have somewhere soft to protect and
@@ -314,7 +314,7 @@ finds, chests, and store purchases. Each upgrade is unique; there are likely the
 - **Raise & breed** your bound creatures.
 - **Release** creatures (purpose TBD — compendium credit? frees box space? a materials or
   goodwill payoff?).
-- **Harvest** materials for **crafting** — **STRICTLY NON-CRUEL.** Hard rule (Shane): think
+- **Harvest** materials for **crafting** — **STRICTLY NON-CRUEL.** Hard rule (SwagLordPrime): think
   shearing wool from a sheep — net-neutral or *beneficial* to the creature, never harmful.
   **Nothing cruel ever happens at the player's ranch.** It is a sanctuary. This is a
   tone/ethics guardrail, not a suggestion.
@@ -336,15 +336,15 @@ north-star that gives all that groundwork a destination.
 ## 12. Still open / to design next
 
 1. The rest of the **V1 wild roster** (a few simple creatures for the first routes —
-   Claude to draft, Shane reacts).
+   Claude to draft, SwagLordPrime reacts).
 2. Whether the **V1 mini-boss** is tied to a faction (e.g., a lone Forge sentinel) or
    just a strong territorial wild.
 3. Faction **names ✅ LOCKED** (see `NAMES.md`); the **"leader" term** wording still open.
 4. **Starter selection** flow (player picks 1 of 3 at game start) — V1 or later.
-5. The cyber wolf's exact **evolved** silhouette (Voltwraith) — Shane's design to finish.
+5. The cyber wolf's exact **evolved** silhouette (Voltwraith) — SwagLordPrime's design to finish.
 
 ---
 
 *Session note: this bible was built the night of 2026-07-06 while spitballing. Starters
-and world premise came almost entirely from Shane. Nothing here is locked beyond §3 and
+and world premise came almost entirely from SwagLordPrime. Nothing here is locked beyond §3 and
 §4 unless DESIGN_OVERVIEW says so.*

@@ -60,7 +60,7 @@ boss.
 | **Lull** | Neutral · magic · 3 · applies Sleep 30% | Fenlight learnset **Lv7** (the lantern-lure gets teeth) |
 | **Concuss** | Neutral · physical · 4 · applies Stunned 20% | Borck learnset **Lv8** (a stone limb, swung flat) |
 
-- ⚠ Move names NOT LOCKED (Undertoll / Lull / Concuss) — ship, flag in report, Shane vetoes.
+- ⚠ Move names NOT LOCKED (Undertoll / Lull / Concuss) — ship, flag in report, SwagLordPrime vetoes.
 - Starter kits stay status-free (the standing discipline). No other kits change.
 - Low powers are deliberate: you pick these FOR the status (the Phase-7 finding).
 
@@ -112,4 +112,4 @@ Judgment call is yours; report it either way.
 ---
 *Chat-side collaborator on call. Flag rather than guess: hook ordering vs drain/recoil,
 the Braced implementation shape, and ANY sim row that tempts a boss-side change. Names
-(Undertoll, Lull, Concuss) are working names for Shane's veto.*
+(Undertoll, Lull, Concuss) are working names for SwagLordPrime's veto.*

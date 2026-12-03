@@ -45,10 +45,10 @@ All ten sims (`sim-phase5` to `sim-phase14`) were re-run on this public copy on 
 
 ## How it's built
 
-Shane directs SCORIA: the world, the creatures, the names, the tone, and every call of record. He doesn't write the code. Each phase follows the same written loop, and the documents in this repo are that loop's paper trail:
+SwagLordPrime directs SCORIA: the world, the creatures, the names, the tone, and every call of record. He doesn't write the code. Each phase follows the same written loop, and the documents in this repo are that loop's paper trail:
 
-1. **Design.** The world bible, roster, names, art style and mechanics live in [`design/`](design). Shane and a chat assistant (Claude) worked them out together, and Shane's decisions are marked in them. The build agents treat these files as read-only.
-2. **Plan.** Before any code is written, every phase gets a build plan ([`plans/`](plans)). Each plan sets the goal, the locked surfaces, the acceptance checks and the simulation the phase has to pass. Claude drafts the plan and Shane approves it. The order of phases and the running decisions ledger are in [`ROADMAP.md`](ROADMAP.md).
+1. **Design.** The world bible, roster, names, art style and mechanics live in [`design/`](design). SwagLordPrime and a chat assistant (Claude) worked them out together, and SwagLordPrime's decisions are marked in them. The build agents treat these files as read-only.
+2. **Plan.** Before any code is written, every phase gets a build plan ([`plans/`](plans)). Each plan sets the goal, the locked surfaces, the acceptance checks and the simulation the phase has to pass. Claude drafts the plan and SwagLordPrime approves it. The order of phases and the running decisions ledger are in [`ROADMAP.md`](ROADMAP.md).
 3. **Build.** An AI coding agent (Claude Code) builds the phase against its plan.
 4. **Prove.** A headless simulation script ([`scripts/sim-phase*.mjs`](scripts)) exercises the phase's rules, and a live browser playtest checks the wiring the sims can't see.
 5. **Report and tag.** The agent writes its own phase report ([`reports/`](reports)) before the phase is tagged. Blockers go to a blockers file instead of being guessed at.
