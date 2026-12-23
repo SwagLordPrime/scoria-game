@@ -371,7 +371,7 @@ export default class BattleScene extends Phaser.Scene {
     this.optionTexts.forEach((t, i) => {
       const o = this.options[i];
       const sel = i === this.optIndex;
-      const color = !o.enabled ? HEX.edge : sel ? HEX.accent : HEX.ink;
+      const color = !o.enabled ? HEX.off : sel ? HEX.accent : HEX.ink;
       t.setColor(color);
       t.setText((sel && o.enabled ? '▸ ' : '  ') + o.label);
     });

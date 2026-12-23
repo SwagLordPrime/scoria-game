@@ -44,6 +44,7 @@ export const HEX = {
   edge: '#2c3428',
   ink: '#c7cbbb',
   dim: '#8b917f',
+  off: '#6a7161', // a choice you can't make right now: quiet, but you can read it
   accent: '#9a7f4e',
   bad: '#a5533a',
   good: '#7d9153',

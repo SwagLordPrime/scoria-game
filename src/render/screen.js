@@ -31,7 +31,8 @@ export function say(text, words, width) {
   let w = width;
   while (w > width * 0.6 && lone(lines(w))) w -= 10;
   if (lone(lines(w)) || lines(w).length > count) lines(width);
-  text.setText(words);
+  if (text.text === words) text.updateText();
+  else text.setText(words);
 }
 
 // The stage is 800 x 600 and the page stretches it to the room there is. Stretching a finished

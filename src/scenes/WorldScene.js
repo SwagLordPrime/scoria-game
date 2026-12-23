@@ -129,7 +129,7 @@ export default class WorldScene extends Phaser.Scene {
     const last = this.leadText.text ? this.leadText : this.mapNameText;
     const w = Math.max(this.mapNameText.width, this.leadText.width) + 24;
     const h = last.y + last.height + 5;
-    const under = this.at(this.gy) - this.view.y < h + T && this.at(this.gx) - this.view.x < w + T;
+    const under = this.at(this.gy) - this.view.y < h + T / 2 && this.at(this.gx) - this.view.x < w + T / 2;
     this.hudBack.setSize(w, h).setVisible(-this.view.y < h - 7 && !under);
   }
 
@@ -1184,6 +1184,7 @@ export default class WorldScene extends Phaser.Scene {
     const style = { ...this.menuStyle(size, color), lineSpacing: 5 };
     if (wrapWidth) style.wordWrap = { width: wrapWidth }; // PHASE10: the inspect card wraps prose
     const t = this.add.text(x, y, lines.join('\n'), style).setScrollFactor(0).setDepth(101);
+    if (wrapWidth) say(t, t.text, wrapWidth);
     this.menuObjs.push(t);
     return y + t.height;
   }
