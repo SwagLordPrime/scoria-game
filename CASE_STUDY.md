@@ -9,8 +9,6 @@ I wanted to make a real game that I could finish, without being a programmer. SC
 <tr><th align="left">State</th><td>Finished turn-based prototype, phases 0 to 14</td></tr>
 </table>
 
-<img src="screenshots/scoria.gif" width="100%" alt="Fifteen seconds of SCORIA: a fight with the Barrow-King, a walk into tall grass, fighting and binding a moth, then an evolution.">
-
 ## The problem
 
 An AI agent will write you a game. The trouble is drift. Each session forgets what the last one decided, numbers get "rebalanced" by accident, and features get half-built and declared done.
@@ -29,7 +27,7 @@ The code got written. Keeping a long project true to itself, when nobody working
 
 ### The duel that paid nothing
 
-Win a duel and the game says the purse is yours, 30 gilt. Then it handed over nothing.
+Win a duel, and the game said the purse was yours: 30 gilt. Then it handed over nothing.
 
 Duels were built in phase 12, before the game had money. Phase 13 added money, and paid out the wins that were already on record, so its simulation saw duel purses arriving and passed. A duel won in normal play still paid zero. Neither phase's tests could see the gap between them.
 
@@ -45,7 +43,7 @@ You can't bind the Barrow-King, and the Bind button says so. But the Item menu l
 
 Every simulation missed it. It was found and fixed in December 2026, after the prototype was finished. The bag now gives the same refusal the button does.
 
-<img src="screenshots/boss-refusal.png" width="100%" alt="The boss fight after the fix. A core was just thrown from the Item menu, and the game answers: No core can bind the Barrow-King. It is far beyond binding.">
+<img src="screenshots/boss-refusal.png" width="830" alt="The boss fight after the fix. A core was just thrown from the Item menu, and the game answers: No core can bind the Barrow-King. It is far beyond binding.">
 
 ## What it can't do
 
@@ -59,6 +57,4 @@ Every simulation missed it. It was found and fixed in December 2026, after the p
 - The simulations passed and the game was still broken. Someone has to play it, or an agent has to drive it in a browser, before it counts as done.
 - Every agent starts cold. [`ROADMAP.md`](ROADMAP.md) says why each big call was made, so none of them has to work it out again.
 
-## Try it
-
-[Play it in your browser](https://swaglordprime.github.io/scoria/), nothing to install. To run it yourself: `npm install`, then `npm run dev`. Or run `node scripts/sim-phase14.mjs` and watch the rules get checked without opening the game.
+[Play it](https://swaglordprime.github.io/scoria/) · [Run it yourself](README.md#run-it-yourself) · [All my builds](https://swaglordprime.github.io)
