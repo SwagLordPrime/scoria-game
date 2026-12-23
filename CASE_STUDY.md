@@ -43,7 +43,7 @@ You can't bind the Barrow-King, and the Bind button says so. But the Item menu l
 
 Every simulation missed it. It was found and fixed in December 2026, after the prototype was finished. The bag now gives the same refusal the button does.
 
-<img src="screenshots/boss-refusal.png" width="830" alt="The boss fight after the fix. A core was just thrown from the Item menu, and the game answers: No core can bind the Barrow-King. It is far beyond binding.">
+<p><img src="screenshots/boss-refusal.png" width="830" alt="The boss fight after the fix. A core was just thrown from the Item menu, and the game answers: No core can bind the Barrow-King. It is far beyond binding."></p>
 
 ## What it can't do
 
