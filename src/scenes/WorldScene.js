@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { getMap, getSpawn } from '../data/maps/index.js';
 import { TILE_SIZE } from '../render/textures.js';
+import { by, touch, hint, HEAD } from '../render/screen.js';
 import { TILE, tileAt, isWalkable } from '../data/tiles.js';
 import { GameState, markSeen } from '../systems/state.js';
 import { healParty } from '../systems/party.js';
@@ -38,9 +39,9 @@ const NPC_TINTS = [0xb9a27a, 0x8f9fa8, 0xa79ab0, 0x9aa47c];
 // How far a map may be enlarged to fill the stage. Only these steps: most marks in the art
 // are two pixels wide, and at 1.5 or a whole number they all stay the same width.
 const ENLARGE = [3, 2, 1.5];
-const TOP_LINES = 46; // px the two lines of text at the top need
-const FOOT_LINE = 26; // and the key hint at the bottom
-const BOX_TOP = 125; // the talk box starts this far above the bottom edge
+// px the two lines of text at the top need, the key hint at the bottom (a phone has labelled
+// buttons instead), and how far above the bottom edge the talk box starts.
+const room = () => by({ top: 46, foot: 28, box: 125 }, { top: 64, foot: 0, box: 172 });
 
 export default class WorldScene extends Phaser.Scene {
   constructor() {
@@ -90,27 +91,24 @@ export default class WorldScene extends Phaser.Scene {
   buildHud() {
     // A dark edge on the letters: on a tall map they lie over the trees and the road.
     this.mapNameText = this.add
-      .text(12, 8, '', { fontFamily: 'Consolas, monospace', fontSize: '16px', color: HEX.ink })
+      .text(12, by(8, 5), '', this.menuStyle(by(16, 24), HEX.ink))
       .setStroke(HEX.bg, 3)
       .setScrollFactor(0)
       .setDepth(90);
     this.leadText = this.add
-      .text(12, 27, '', { fontFamily: 'Consolas, monospace', fontSize: '13px', color: HEX.dim })
+      .text(12, by(27, 33), '', this.menuStyle(by(14, 22), HEX.dim))
       .setStroke(HEX.bg, 3)
       .setScrollFactor(0)
       .setDepth(90);
     this.hint = this.add
-      .text(12, this.scale.height - 24, 'Arrows/WASD move · Space interact · Esc menu', {
-        fontFamily: 'Consolas, monospace',
-        fontSize: '12px',
-        color: HEX.dim,
-      })
+      .text(12, this.scale.height - 25, 'Arrows/WASD move · Space interact · Esc menu', this.menuStyle(hint(17), HEX.dim))
       .setStroke(HEX.bg, 3)
       .setScrollFactor(0)
       .setDepth(90);
   }
 
   refreshHud() {
+    this.hint.setVisible(!touch());
     if (this.map) this.mapNameText.setText(this.map.name);
     const lead = GameState.party[0];
     if (lead) {
@@ -241,9 +239,10 @@ export default class WorldScene extends Phaser.Scene {
     this.zoom = ENLARGE.find((z) => w * z <= sw && h * z <= sh) ?? 1;
     const mw = w * this.zoom;
     const mh = h * this.zoom;
-    const room = sh - TOP_LINES - FOOT_LINE;
+    const lines = room();
+    const free = sh - lines.top - lines.foot;
     const left = Math.max(0, Math.round((sw - mw) / 2));
-    const top = mh <= room ? TOP_LINES + Math.round((room - mh) / 2) : Math.max(0, sh - FOOT_LINE - mh);
+    const top = mh <= free ? lines.top + Math.round((free - mh) / 2) : Math.max(0, sh - lines.foot - mh);
     this.view = { x: -left, y: -top, width: Math.max(sw, mw), height: Math.max(sh, mh) };
   }
 
@@ -806,29 +805,24 @@ export default class WorldScene extends Phaser.Scene {
     // The box sits at the bottom, or up under the two lines of text when you, or what you
     // face, are down there.
     const low = this.at(Math.max(this.gy, this.gy + DIRV[this.facing][1])) - this.cameras.main.scrollY;
-    const inTheWay = low + (T / 2) * this.zoom > this.scale.height - BOX_TOP;
-    const h = inTheWay ? TOP_LINES + BOX_TOP : this.scale.height;
+    const { top, box } = room();
+    const inTheWay = low + (T / 2) * this.zoom > this.scale.height - box;
+    const h = inTheWay ? top + box : this.scale.height;
     this.dlgBg = this.add
-      .rectangle(w / 2, h - 70, w - 40, 110, INT.panel, 0.97)
+      .rectangle(w / 2, h - 15 - (box - 15) / 2, w - 40, box - 15, INT.panel, 0.97)
       .setStrokeStyle(2, INT.edge)
       .setScrollFactor(0)
       .setDepth(100);
     this.dlgText = this.add
-      .text(40, h - 112, '', {
-        fontFamily: 'Consolas, monospace',
-        fontSize: '18px',
-        color: HEX.ink,
+      .text(40, h - box + 13, '', {
+        ...this.menuStyle(by(18, 25), HEX.ink),
         wordWrap: { width: w - 90 },
         lineSpacing: 4,
       })
       .setScrollFactor(0)
       .setDepth(101);
     this.dlgHint = this.add
-      .text(w - 34, h - 30, '▸ Space', {
-        fontFamily: 'Consolas, monospace',
-        fontSize: '12px',
-        color: HEX.dim,
-      })
+      .text(w - 34, h - 22, by('▸ Space', '▸ OK'), this.menuStyle(hint(by(17, 26)), HEX.accent))
       .setOrigin(1, 1)
       .setScrollFactor(0)
       .setDepth(101);
@@ -877,27 +871,26 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   menuStyle(size, color) {
-    return { fontFamily: 'Consolas, monospace', fontSize: size, color };
+    return { fontFamily: 'Consolas, monospace', fontSize: `${size}px`, color };
   }
 
   buildMenu() {
     this.clearMenu();
+    this.note = null; // a line about the item the cursor is on, where a menu has one
     const w = this.scale.width;
     const cx = w / 2;
-    // PHASE9: the Numinary holds 18 numens — it gets a wide two-column panel.
-    const panelW = this.menuState === 'compendium' ? 720 : 460;
-    // Party (2 lines per creature since PHASE6 shows movesets) and the grown compendium
-    // need the taller layout; the other menus keep the compact one. PHASE13: the bag and
-    // the locker's two columns want the room too.
-    const tall = this.menuState === 'party' || this.menuState === 'compendium' ||
-      this.menuState === 'bag' || this.menuState === 'lockerBuy' || this.menuState === 'lockerSell' ||
-      this.menuState === 'board' || this.menuState === 'contracts';
-    const panelH = tall ? 440 : 360;
-    const panelCY = tall ? 315 : 300;
-    const top = tall ? 110 : 130;
+    // Lists need the wide panel, and start higher up. PHASE13: the bag and the locker want
+    // the room too. The panel is made as tall as what it holds, at the end.
+    const list = ['party', 'compendium', 'bag', 'board', 'contracts', 'lockerBuy', 'lockerSell'].includes(this.menuState);
+    const card = this.menuState === 'coreInspect' || this.menuState === 'coreConfirm';
+    const panelW = list || card || this.menuState === 'notice' ? by(720, 776) : by(460, 560);
+    const top = by(list ? 110 : 130, list ? 34 : 112);
+    const x0 = cx - panelW / 2 + by(20, 18); // where text that isn't centred starts
+    const wrap = panelW - by(40, 36);
 
     const bg = this.add
-      .rectangle(cx, panelCY, panelW, panelH, INT.panel, 0.97)
+      .rectangle(cx, 0, panelW, 10, INT.panel, 0.97)
+      .setOrigin(0.5, 0)
       .setStrokeStyle(2, INT.edge)
       .setScrollFactor(0)
       .setDepth(100);
@@ -917,7 +910,7 @@ export default class WorldScene extends Phaser.Scene {
       title = SPECIES[this.inspectSpecies].name.toUpperCase(); // PHASE10 inspect card
     this.menuObjs.push(
       this.add
-        .text(cx, top, title, this.menuStyle('22px', HEX.accent))
+        .text(cx, top - by(4, 6), title, { ...this.menuStyle(by(32, 42), HEX.accent), fontFamily: HEAD })
         .setOrigin(0.5, 0)
         .setScrollFactor(0)
         .setDepth(101)
@@ -933,19 +926,18 @@ export default class WorldScene extends Phaser.Scene {
         { label: 'New Game', act: () => this.gotoMenu('confirmNew') },
         { label: 'Close', act: () => this.closeMenu() },
       ];
-      this.renderMenuItems(top + 60);
+      this.renderMenuItems(top + by(60, 52));
     } else if (this.menuState === 'contracts') {
       // The slate: what you took and how far along it is. Terse by instruction (§2).
       const slate = slateLines(GameState.flags);
-      this.renderInfo([`Carrying ${carried(GameState.flags).length}/${ACTIVE_CAP}`],
-        top + 40, '15px', 5, cx - 320);
-      this.renderInfo(slate, top + 68, '13px', 5, cx - 320, 640);
+      this.renderInfo([`Carrying ${carried(GameState.flags).length}/${ACTIVE_CAP}`], top + by(40, 48), by(15, 22), x0);
+      const y = this.renderInfo(slate, top + by(68, 84), by(14, 22), x0, wrap);
       this.menuItems = [{ label: 'Back', act: () => this.gotoMenu('root') }];
-      this.renderMenuItems(Math.min(500, top + 92 + slate.length * 18));
+      this.renderMenuItems(y + 20);
     } else if (this.menuState === 'board') {
       const notices = boardContracts(GameState.flags);
       this.renderInfo([`Carrying ${carried(GameState.flags).length}/${ACTIVE_CAP}   ·   ${gilt()} gilt`],
-        top + 40, '15px', 5, cx - 320);
+        top + by(40, 48), by(15, 22), x0);
       this.menuItems = notices.map((def) => {
         const st = contractState(def.id, GameState.flags);
         const p = progressOf(def, GameState.flags);
@@ -960,19 +952,19 @@ export default class WorldScene extends Phaser.Scene {
         };
       });
       this.menuItems.push({ label: 'Step away', act: () => this.closeMenu() });
-      this.renderMenuItems(top + 74);
+      this.renderMenuItems(top + by(74, 88));
     } else if (this.menuState === 'notice') {
       // The notice itself, in full. No objective markers, no explanation — it says what
       // the plank says (§3).
       const def = this.pendingNotice;
       const st = contractState(def.id, GameState.flags);
       const p = progressOf(def, GameState.flags);
-      this.renderInfo([def.lines.notice], top + 40, '14px', 5, cx - 300, 600);
-      this.renderInfo(
+      const y = this.renderInfo([def.lines.notice], top + by(44, 52), by(17, 24), x0, wrap);
+      const foot = this.renderInfo(
         [`${st === 'open' || st === 'turned' ? 'Not taken' : st === 'done' ? 'Done' : `${p.have}/${p.need}`}` +
           `   ·   pays ${def.payout} gilt${def.faction ? `   ·   ${def.faction}` : ''}` +
           `${def.repeatable ? '   ·   standing work' : ''}`],
-        top + 150, '13px', 5, cx - 300, 600
+        y + 16, by(15, 21), x0, wrap
       );
       this.menuItems = [];
       if (canTurnIn(def, GameState.flags)) {
@@ -981,14 +973,14 @@ export default class WorldScene extends Phaser.Scene {
         this.menuItems.push({ label: 'Take it', act: () => this.acceptNotice(def) });
       }
       this.menuItems.push({ label: 'Back', act: () => this.gotoMenu('board') });
-      this.renderMenuItems(top + 190);
+      this.renderMenuItems(foot + 20);
     } else if (this.menuState === 'bag') {
       // Everything carried, with its blurb — materials included, because a merc knowing
       // what a wire-spool is worth is half the economy.
       const held = heldItems();
-      this.renderInfo([`${gilt()} gilt`], top + 40, '15px', 5, cx - 320);
-      this.renderInfo(held.length ? this.bagLines(held) : ['(the bag is empty)'],
-        top + 68, '13px', 5, cx - 320, 640);
+      this.renderInfo([`${gilt()} gilt`], top + by(40, 48), by(15, 22), x0);
+      const y = this.renderInfo(held.length ? this.bagLines(held) : ['(the bag is empty)'],
+        top + by(68, 82), by(12, 20), x0, wrap);
       this.menuItems = usableItems('field').map((id) => ({
         label: `Use ${ITEMS[id].name}  ×${itemCount(id)}`,
         act: () => {
@@ -997,50 +989,55 @@ export default class WorldScene extends Phaser.Scene {
         },
       }));
       this.menuItems.push({ label: 'Back', act: () => this.gotoMenu('root') });
-      this.renderMenuItems(Math.min(500, top + 84 + Math.max(held.length, 1) * 18));
+      this.renderMenuItems(y + by(16, 10));
     } else if (this.menuState === 'bagTarget') {
       const it = ITEMS[this.pendingItem];
-      this.renderInfo([`${it.name} — on which numen?`, '', it.blurb], top + 44, '14px', 5, cx - 200, 400);
+      const y = this.renderInfo([`${it.name} — on which numen?`, '', it.blurb], top + by(44, 50), by(15, 22), x0, wrap);
       this.menuItems = GameState.party.map((c) => ({
         label: `${c.name}  Lv${c.level}  ${c.hp}/${c.maxHp}`,
         act: () => this.useItemInField(this.pendingItem, c),
       }));
       this.menuItems.push({ label: 'Back', act: () => this.gotoMenu('bag') });
-      this.renderMenuItems(top + 130);
+      this.renderMenuItems(y + 16);
     } else if (this.menuState === 'locker') {
       this.renderInfo([`${gilt()} gilt`, '', 'Maren keeps it stocked. She always has.'],
-        top + 44, '15px', 5, cx - 200, 400);
+        top + by(44, 52), by(15, 22), x0, wrap);
       this.menuItems = [
         { label: 'Buy', act: () => this.gotoMenu('lockerBuy') },
         { label: 'Sell', act: () => this.gotoMenu('lockerSell') },
         { label: 'Leave it', act: () => this.closeMenu() },
       ];
-      this.renderMenuItems(top + 130);
+      this.renderMenuItems(top + by(130, 160));
     } else if (this.menuState === 'lockerBuy') {
-      this.renderInfo([`${gilt()} gilt`], top + 40, '15px', 5, cx - 320);
-      this.renderInfo(LOCKER_STOCK.map((id) => `  ${ITEMS[id].name.padEnd(20)}${String(ITEMS[id].buy).padStart(4)}g   ${ITEMS[id].blurb}`),
-        top + 66, '12px', 5, cx - 320, 640);
+      this.renderInfo([`${gilt()} gilt`], top + by(40, 48), by(15, 22), x0);
+      // With keys the whole shelf is described at once. A phone has room for one at a time.
+      const y = this.renderInfo(by(
+        LOCKER_STOCK.map((id) => `${ITEMS[id].name.padEnd(20)}${String(ITEMS[id].buy).padStart(4)}g   ${ITEMS[id].blurb}`),
+        ['', '']
+      ), top + by(66, 82), by(12, 22), x0, wrap);
+      if (touch()) this.note = this.menuObjs[this.menuObjs.length - 1];
       this.menuItems = LOCKER_STOCK.map((id) => ({
+        note: ITEMS[id].blurb,
         label: `${ITEMS[id].name} — ${ITEMS[id].buy}g  (have ${itemCount(id)})`,
         act: () => this.buyItem(id),
         danger: gilt() < ITEMS[id].buy,
       }));
       this.menuItems.push({ label: 'Back', act: () => this.gotoMenu('locker') });
-      this.renderMenuItems(top + 66 + LOCKER_STOCK.length * 18 + 16);
+      this.renderMenuItems(y + 14);
     } else if (this.menuState === 'lockerSell') {
       const sellable = heldItems().filter((id) => (ITEMS[id].sell ?? 0) > 0);
-      this.renderInfo([`${gilt()} gilt`], top + 40, '15px', 5, cx - 320);
+      this.renderInfo([`${gilt()} gilt`], top + by(40, 48), by(15, 22), x0);
       this.menuItems = sellable.map((id) => ({
         label: `Sell ${ITEMS[id].name}  ×${itemCount(id)}  → ${ITEMS[id].sell}g`,
         act: () => this.sellItem(id),
       }));
-      if (!sellable.length) this.renderInfo(['(nothing she wants)'], top + 68, '13px', 5, cx - 200);
+      if (!sellable.length) this.renderInfo(['(nothing she wants)'], top + by(68, 84), by(14, 22), x0);
       this.menuItems.push({ label: 'Back', act: () => this.gotoMenu('locker') });
-      this.renderMenuItems(top + 76);
+      this.renderMenuItems(top + by(sellable.length ? 76 : 100, sellable.length ? 88 : 124));
     } else if (this.menuState === 'confirmNew') {
       this.menuObjs.push(
         this.add
-          .text(cx, top + 46, 'Erase this world and start over?', this.menuStyle('15px', HEX.bad))
+          .text(cx, top + by(50, 62), 'Erase this world and start over?', this.menuStyle(by(17, 24), HEX.bad))
           .setOrigin(0.5, 0)
           .setScrollFactor(0)
           .setDepth(101)
@@ -1049,15 +1046,15 @@ export default class WorldScene extends Phaser.Scene {
         { label: 'No — go back', act: () => this.gotoMenu('root') },
         { label: 'Yes — erase and restart', act: () => this.doNewGame(), danger: true },
       ];
-      this.renderMenuItems(top + 120);
+      this.renderMenuItems(top + by(100, 120));
     } else if (this.menuState === 'bossConfirm') {
       this.menuObjs.push(
         this.add
           .text(
             cx,
-            top + 44,
+            top + by(48, 58),
             'A bone-titan bars the way south.\nFace it now?',
-            { ...this.menuStyle('15px', HEX.bad), align: 'center', lineSpacing: 4 }
+            { ...this.menuStyle(by(17, 24), HEX.bad), align: 'center', lineSpacing: 4 }
           )
           .setOrigin(0.5, 0)
           .setScrollFactor(0)
@@ -1067,7 +1064,7 @@ export default class WorldScene extends Phaser.Scene {
         { label: 'Not yet — step back', act: () => this.closeMenu() },
         { label: 'Face the Barrow-King', act: () => this.commitBossFight(), danger: true },
       ];
-      this.renderMenuItems(top + 120);
+      this.renderMenuItems(top + by(120, 142));
     } else if (this.menuState === 'duelConfirm') {
       // PHASE12 §2: the two laws, stated once, as the terms you are agreeing to —
       // never repeated as tutorial text mid-fight.
@@ -1076,9 +1073,9 @@ export default class WorldScene extends Phaser.Scene {
         this.add
           .text(
             cx,
-            top + 40,
+            top + by(46, 56),
             `${d.epithet}\n\nNo binding. No walking away.`,
-            { ...this.menuStyle('15px', HEX.dim), align: 'center', lineSpacing: 4 }
+            { ...this.menuStyle(by(17, 24), HEX.dim), align: 'center', lineSpacing: 4 }
           )
           .setOrigin(0.5, 0)
           .setScrollFactor(0)
@@ -1088,63 +1085,74 @@ export default class WorldScene extends Phaser.Scene {
         { label: 'Not yet — step back', act: () => this.closeMenu() },
         { label: 'Sign the duel', act: () => this.startDuel(), danger: true },
       ];
-      this.renderMenuItems(top + 130);
+      this.renderMenuItems(top + by(136, 164));
     } else if (this.menuState === 'coreInspect') {
-      // PHASE10 §2.3: name (the title), type · role, origin line, blurb. No numbers.
+      // PHASE10 §2.3: name (the title), type · role, origin line, blurb. No numbers. And
+      // what it looks like, because that is what most people choose by.
       const sp = SPECIES[this.inspectSpecies];
       const core = CORE_DETAILS[this.inspectSpecies];
-      this.menuObjs.push(
-        this.add
-          .text(cx, top + 40, `${sp.type} · ${sp.role}`, this.menuStyle('15px', HEX.dim))
-          .setOrigin(0.5, 0)
-          .setScrollFactor(0)
-          .setDepth(101)
-      );
-      this.renderInfo([`“${core.origin}”`], top + 76, '15px', 5, cx - 195, 390);
-      this.renderInfo([sp.blurb], top + 148, '13px', 5, cx - 195, 390);
+      this.portrait(x0 + 80, top + by(128, 136));
+      const x = x0 + 184;
+      const w = wrap - 184;
+      let y = this.renderInfo([`${sp.type} · ${sp.role}`], top + by(46, 52), by(17, 24), x, w, HEX.accent);
+      y = this.renderInfo([`“${core.origin}”`], y + 8, by(18, 24), x, w, HEX.ink);
+      y = this.renderInfo([sp.blurb], y + 10, by(17, 23), x, w);
       this.menuItems = [
         { label: 'Bind this one', act: () => this.gotoMenu('coreConfirm') },
         { label: 'Leave it', act: () => this.closeMenu() },
       ];
-      this.renderMenuItems(top + 230);
+      this.renderMenuItems(Math.max(y, top + by(208, 216)) + 18);
     } else if (this.menuState === 'coreConfirm') {
+      this.portrait(cx, top + by(128, 136));
       this.menuObjs.push(
         this.add
-          .text(cx, top + 60, 'Bind this one? The choice is final.', this.menuStyle('16px', HEX.bad))
+          .text(cx, top + by(222, 230), 'Bind this one? The choice is final.', this.menuStyle(by(18, 26), HEX.bad))
           .setOrigin(0.5, 0)
           .setScrollFactor(0)
           .setDepth(101)
       );
+      // "Not yet" goes back to the room. It used to go back to the card, whose first line
+      // asks the same thing again.
       this.menuItems = [
-        { label: 'Not yet', act: () => this.gotoMenu('coreInspect') },
+        { label: 'Not yet', act: () => this.closeMenu() },
         { label: 'Bind it', act: () => this.confirmBind(), danger: true },
       ];
-      this.renderMenuItems(top + 130);
+      this.renderMenuItems(top + by(258, 278));
     } else if (this.menuState === 'party') {
-      this.renderInfo(this.partyLines(), top + 44, '13px', 4);
+      const y = this.renderInfo(this.partyLines(), top + by(44, 48), by(15, 20), x0, wrap);
       this.menuItems = [{ label: 'Back', act: () => this.gotoMenu('root') }];
-      this.renderMenuItems(492);
+      this.renderMenuItems(y + by(14, 8));
     } else if (this.menuState === 'compendium') {
       // Header across the top, then the roster split into two columns.
       const all = this.compendiumLines();
       const rows = all.slice(2);
       const half = Math.ceil(rows.length / 2);
-      this.renderInfo([all[0]], top + 44, '14px', 5, cx - 340);
-      this.renderInfo(rows.slice(0, half), top + 76, '13px', 5, cx - 340);
-      this.renderInfo(rows.slice(half), top + 76, '13px', 5, cx + 20);
+      this.renderInfo([all[0]], top + by(44, 50), by(17, 22), x0);
+      const y = this.renderInfo(rows.slice(0, half), top + by(80, 88), by(15, 20), x0);
+      this.renderInfo(rows.slice(half), top + by(80, 88), by(15, 20), cx + by(20, 8));
       this.menuItems = [{ label: 'Back', act: () => this.gotoMenu('root') }];
-      this.renderMenuItems(492);
+      this.renderMenuItems(y + 20);
     }
+
+    const last = this.itemTexts[this.itemTexts.length - 1];
+    bg.setY(top - by(18, 20)).setSize(panelW, last.y + last.height + 12 - bg.y);
 
     this.menuIndex = 0;
     this.renderMenuSelection();
+  }
+
+  // The numen on offer, in a frame, on the cards at the table.
+  portrait(x, y) {
+    const frame = this.add.rectangle(x, y, 160, 160, INT.cavewall).setStrokeStyle(2, INT.edge);
+    const numen = this.add.image(x, y + 2, `creature-${this.inspectSpecies}`).setScale(3);
+    for (const o of [frame, numen]) this.menuObjs.push(o.setScrollFactor(0).setDepth(101));
   }
 
   renderMenuItems(startY) {
     const cx = this.scale.width / 2;
     this.itemTexts = this.menuItems.map((it, i) => {
       const t = this.add
-        .text(cx, startY + i * 38, it.label, this.menuStyle('20px', HEX.ink))
+        .text(cx, startY + i * by(38, 42), it.label, this.menuStyle(by(20, 26), HEX.ink))
         .setOrigin(0.5, 0)
         .setScrollFactor(0)
         .setDepth(101)
@@ -1162,26 +1170,27 @@ export default class WorldScene extends Phaser.Scene {
     });
   }
 
-  renderInfo(lines, y, fontSize = '15px', lineSpacing = 6, x = this.scale.width / 2 - 200, wrapWidth) {
-    const style = {
-      fontFamily: 'Consolas, monospace',
-      fontSize,
-      color: HEX.dim,
-      lineSpacing,
-    };
+  // Lines of plain text. Answers where they end, so the next thing can start under them.
+  renderInfo(lines, y, size, x, wrapWidth, color = HEX.dim) {
+    const style = { ...this.menuStyle(size, color), lineSpacing: 5 };
     if (wrapWidth) style.wordWrap = { width: wrapWidth }; // PHASE10: the inspect card wraps prose
     const t = this.add.text(x, y, lines.join('\n'), style).setScrollFactor(0).setDepth(101);
     this.menuObjs.push(t);
+    return y + t.height;
   }
 
   // PHASE13 §3: the bag, with blurbs. The materials matter most here — knowing a
   // wire-spool is worth seven is half of knowing whether to walk back to town.
   bagLines(held) {
-    return held.map((id) => {
+    const rows = held.map((id) => {
       const it = ITEMS[id];
       const worth = it.sell ? `${it.sell}g` : '—';
-      return `${String(itemCount(id)).padStart(2)}× ${it.name.padEnd(20)}${worth.padStart(4)}   ${it.blurb}`;
+      const row = `${String(itemCount(id)).padStart(2)}× ${it.name.padEnd(20)}${worth.padStart(4)}`;
+      return by(`${row}   ${it.blurb}`, row); // a phone has no room for the blurbs
     });
+    if (!touch() || rows.length < 7) return rows;
+    const half = Math.ceil(rows.length / 2);
+    return rows.slice(0, half).map((row, i) => row.padEnd(33) + (rows[half + i] ?? ''));
   }
 
   partyLines() {
@@ -1195,7 +1204,7 @@ export default class WorldScene extends Phaser.Scene {
       // PHASE13 §6: ONE muted word, and it is the only Temper the player ever sees. No
       // numbers, no bars, no tooltip. They will work out what feeds it.
       lines.push(
-        `${c.name.padEnd(12)} Lv${String(c.level).padEnd(2)} ${c.type.padEnd(6)} ${hp.padEnd(7)} ${xp.padEnd(12)} ${temperamentWord(c)}`
+        `${c.name.padEnd(12)} Lv${String(c.level).padEnd(2)} ${by(`${c.type.padEnd(7)} `, '')}${hp.padEnd(7)} ${xp.padEnd(12)} ${temperamentWord(c)}`
       );
       // PHASE6: the moveset, against this stage's slot cap.
       lines.push(`  [${c.moves.length}/${speciesSlots(c.species)}] ${c.moves.map((m) => m.name).join(' · ')}`);
@@ -1219,8 +1228,8 @@ export default class WorldScene extends Phaser.Scene {
       const mark = caught ? '●' : seen ? '◐' : '·';
       const name = seen ? SPECIES[key].name : '?????';
       // PHASE8: a bound numen's nature is known — type · role (roles per data/roles.js).
-      const detail = caught ? `  ·  ${SPECIES[key].type} ${SPECIES[key].role}` : '';
-      lines.push(`${mark} ${name.padEnd(13)}${detail}`);
+      const detail = caught ? `${by('  ·  ', ' · ')}${SPECIES[key].type} ${SPECIES[key].role}` : '';
+      lines.push(`${mark} ${name.padEnd(by(13, 0))}${detail}`);
     }
     return lines;
   }
@@ -1237,6 +1246,7 @@ export default class WorldScene extends Phaser.Scene {
       t.setColor(sel ? HEX.accent : danger ? HEX.bad : HEX.dim);
       t.setText((sel ? '▸ ' : '  ') + this.menuItems[i].label);
     });
+    this.note?.setText(this.menuItems[this.menuIndex].note ?? '');
   }
 
   updateMenu() {
@@ -1254,7 +1264,11 @@ export default class WorldScene extends Phaser.Scene {
     } else if (this.justMenu()) {
       // PHASE10: Esc backs out of the inspect card freely (§2.3); the confirm steps
       // back to the card, never straight out — the final answer is deliberate.
-      if (this.menuState === 'coreConfirm') this.gotoMenu('coreInspect');
+      if (this.menuState === 'coreConfirm') {
+        this.gotoMenu('coreInspect');
+        this.menuIndex = 1; // on "Leave it": who stepped back once may well do it twice
+        this.renderMenuSelection();
+      }
       // PHASE13: the locker is not part of the pause menu — it was opened by talking to
       // Maren, so backing out of it leaves the conversation, not the menu tree.
       else if (this.menuState === 'lockerBuy' || this.menuState === 'lockerSell') this.gotoMenu('locker');
@@ -1295,7 +1309,8 @@ export default class WorldScene extends Phaser.Scene {
 
   toast(msg) {
     const t = this.add
-      .text(this.scale.width / 2, 70, msg, this.menuStyle('16px', HEX.good))
+      .text(this.scale.width / 2, by(70, 94), msg, this.menuStyle(by(18, 26), HEX.good))
+      .setStroke(HEX.bg, 6)
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(120);

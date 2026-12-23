@@ -40,8 +40,20 @@ import { wildWipeLoss, duelWipeLoss, gilt, addGilt } from '../systems/economy.js
 import { onFaint, onWinStanding, onSurvivedBattle, feedTreat, openTreatWindow } from '../systems/temper.js';
 import { TYPE_COLORS } from '../data/types.js';
 import { HEX, INT, shade } from '../data/palette.js';
+import { by, touch, hint } from '../render/screen.js';
 
 const BAR_W = 220; // health and XP bars, in px
+
+// Where the two plates with names and bars stand, and what is on them. A phone shows all this
+// smaller, so there the letters and the plates are larger.
+const foePlate = () => by(
+  { x: 185, y: 82, w: 320, h: 80, left: 40, right: 332, name: 50, type: 74, bar: 98, hp: 95 },
+  { x: 200, y: 66, w: 368, h: 108, left: 32, right: 370, name: 17, type: 48, bar: 84, hp: 77 }
+);
+const ownPlate = () => by(
+  { x: 610, y: 250, w: 340, h: 86, left: 455, right: 768, name: 212, type: 236, bar: 258, hp: 253, xp: 277 },
+  { x: 604, y: 268, w: 368, h: 110, left: 436, right: 774, name: 218, type: 249, bar: 283, hp: 276, xp: 306 }
+);
 
 // Turn-based battle. Ports PHASE3 §4 exactly: damage/turn order (§4.3), catching (§4.4),
 // and swap-costs-your-turn (§4.3).
@@ -124,12 +136,12 @@ export default class BattleScene extends Phaser.Scene {
     this.add.rectangle(W / 2, 300, W, 600, INT.bg).setDepth(0);
     this.add.rectangle(W / 2, 165, W, 330, shade(INT.cave, 0.7)).setDepth(0);
 
-    this.add.ellipse(575, 205, 180, 42, shade(INT.ground, 0.7)).setDepth(2);
+    this.add.ellipse(575, 186, 180, 42, shade(INT.ground, 0.7)).setDepth(2);
     this.add.ellipse(220, 330, 200, 46, shade(INT.ground, 0.7)).setDepth(2);
 
     // The boss looms — larger and set a touch higher/darker than a normal wild.
     this.enemySprite = this.add
-      .sprite(565, this.boss ? 150 : 172, `creature-${this.enemy.species}`)
+      .sprite(565, this.boss ? 122 : 152, `creature-${this.enemy.species}`) // its feet clear of the plate below
       .setScale(this.boss ? 3.6 : 2.3)
       .setDepth(5);
     this.playerSprite = this.add
@@ -138,47 +150,49 @@ export default class BattleScene extends Phaser.Scene {
       .setDepth(5);
 
     // enemy info panel (top-left)
-    this.add
-      .rectangle(185, 82, 320, 80, INT.panel, 0.95)
-      .setStrokeStyle(2, INT.edge)
-      .setDepth(8);
-    this.enemyName = this.add.text(40, 52, '', this.tx('18px', HEX.ink)).setDepth(9);
-    this.enemyType = this.add.text(40, 74, '', this.tx('13px', HEX.dim)).setDepth(9);
+    const foe = foePlate();
+    this.add.rectangle(foe.x, foe.y, foe.w, foe.h, INT.panel, 0.95).setStrokeStyle(2, INT.edge).setDepth(8);
+    this.enemyName = this.add.text(foe.left, foe.name, '', this.tx(by(19, 25), HEX.ink)).setDepth(9);
+    this.enemyType = this.add.text(foe.left, foe.type, '', this.tx(by(14, 21), HEX.dim)).setDepth(9);
     this.enemyBarG = this.add.graphics().setDepth(9);
-    this.enemyHpText = this.add.text(320, 96, '', this.tx('12px', HEX.dim)).setOrigin(1, 0).setDepth(9);
+    this.enemyHpText = this.add.text(foe.right, foe.hp, '', this.tx(by(13, 22), HEX.dim)).setOrigin(1, 0).setDepth(9);
 
     // player info panel (mid-right)
-    this.add
-      .rectangle(610, 250, 340, 86, INT.panel, 0.95)
-      .setStrokeStyle(2, INT.edge)
-      .setDepth(8);
-    this.playerName = this.add.text(455, 214, '', this.tx('18px', HEX.ink)).setDepth(9);
-    this.playerType = this.add.text(455, 236, '', this.tx('13px', HEX.dim)).setDepth(9);
+    const own = ownPlate();
+    this.add.rectangle(own.x, own.y, own.w, own.h, INT.panel, 0.95).setStrokeStyle(2, INT.edge).setDepth(8);
+    this.playerName = this.add.text(own.left, own.name, '', this.tx(by(19, 25), HEX.ink)).setDepth(9);
+    this.playerType = this.add.text(own.left, own.type, '', this.tx(by(14, 21), HEX.dim)).setDepth(9);
     this.playerBarG = this.add.graphics().setDepth(9);
-    this.playerHpText = this.add.text(765, 258, '', this.tx('12px', HEX.dim)).setOrigin(1, 0).setDepth(9);
+    this.playerHpText = this.add.text(own.right, own.hp, '', this.tx(by(13, 22), HEX.dim)).setOrigin(1, 0).setDepth(9);
     // PHASE5: slim XP bar beneath the HP bar for the active creature (level/XP indicator).
     this.playerXpG = this.add.graphics().setDepth(9);
-    this.playerXpText = this.add.text(765, 278, '', this.tx('10px', HEX.dim)).setOrigin(1, 0).setDepth(9);
+    this.playerXpText = this.add
+      .text(own.right, own.xp - 5, '', this.tx(12, HEX.dim))
+      .setOrigin(1, 0)
+      .setDepth(9)
+      .setVisible(!touch());
 
     // PHASE7: status chips (icon-label + turns left) float near each combatant's sprite;
     // rebuilt by refreshHP so they always track the current active creature.
     this.enemyStatusTexts = [];
     this.playerStatusTexts = [];
 
-    // prompt + options
-    this.add.rectangle(W / 2, 360, W - 40, 50, INT.panel, 0.97).setStrokeStyle(2, INT.edge).setDepth(14);
+    // Prompt + options. With keys: two boxes, and the keys named in the corner. With thumbs:
+    // one box, larger letters, and the button that turns the page.
+    const box = (y, h) => this.add.rectangle(W / 2, y, W - by(40, 32), h, INT.panel, 0.97).setStrokeStyle(2, INT.edge).setDepth(14);
+    if (touch()) box(463, 250);
+    else [[360, 50], [495, 190]].forEach(([y, h]) => box(y, h));
     this.promptText = this.add
-      .text(40, 348, '', { ...this.tx('17px', HEX.ink), wordWrap: { width: W - 90 } })
+      .text(by(40, 34), by(348, 347), '', { ...this.tx(by(17, 25), HEX.ink), wordWrap: { width: W - by(90, 68) } })
       .setDepth(16);
-    this.add.rectangle(W / 2, 495, W - 40, 190, INT.panel, 0.97).setStrokeStyle(2, INT.edge).setDepth(14);
     this.hint = this.add
-      .text(W - 30, 578, '↑/↓ select · Space confirm · Esc back', this.tx('11px', HEX.dim))
+      .text(W - by(30, 34), by(581, 582), by('↑/↓ select · Space confirm · Esc back', '▸ OK'), this.tx(hint(by(17, 26)), by(HEX.dim, HEX.accent)))
       .setOrigin(1, 1)
       .setDepth(16);
   }
 
   tx(size, color) {
-    return { fontFamily: 'Consolas, monospace', fontSize: size, color };
+    return { fontFamily: 'Consolas, monospace', fontSize: `${size}px`, color };
   }
 
   // ---- HP bars -----------------------------------------------------------
@@ -207,27 +221,27 @@ export default class BattleScene extends Phaser.Scene {
       : this.duel
         ? `${this.duel.name} ${this.foeIndex + 1}/${this.enemyTeam.length}`
         : 'wild';
-    this.enemyType.setText(`${e.type} · ${e.role} · ${stance}`);
+    this.enemyType.setText(by(`${e.type} · ${e.role} · ${stance}`, `${e.type} · ${stance}`));
     this.enemyHpText.setText(`${e.hp}/${e.maxHp}`);
-    this.drawBar(this.enemyBarG, 40, 98, BAR_W, 9, e.hp / e.maxHp);
+    this.drawBar(this.enemyBarG, foePlate().left, foePlate().bar, BAR_W, by(9, 13), e.hp / e.maxHp);
 
     const a = this.active;
     this.playerSprite.setTexture(`creature-${a.species}`);
     this.playerName.setText(`${a.name}   Lv${a.level}`);
     this.playerType.setText(`${a.type} · ${a.role}`);
     this.playerHpText.setText(`${a.hp}/${a.maxHp}`);
-    this.drawBar(this.playerBarG, 455, 258, BAR_W, 9, a.hp / a.maxHp);
+    this.drawBar(this.playerBarG, ownPlate().left, ownPlate().bar, BAR_W, by(9, 13), a.hp / a.maxHp);
     this.drawXpBar(a);
     this.refreshStatusChips();
   }
 
   // PHASE7: floating status chips — "◈ Name turns" in the status's muted flavor color,
-  // centered under the enemy and above the player's active creature.
+  // centered above both creatures, clear of the plates.
   refreshStatusChips() {
     for (const t of this.enemyStatusTexts) t.destroy();
     for (const t of this.playerStatusTexts) t.destroy();
-    this.enemyStatusTexts = this.buildStatusChips(this.enemy, 565, 240);
-    this.playerStatusTexts = this.buildStatusChips(this.active, 220, 212);
+    this.enemyStatusTexts = this.buildStatusChips(this.enemy, by(565, 588), this.boss ? 12 : 70);
+    this.playerStatusTexts = this.buildStatusChips(this.active, 220, by(210, 200));
   }
 
   buildStatusChips(creature, cx, y) {
@@ -236,7 +250,7 @@ export default class BattleScene extends Phaser.Scene {
     const gap = 10;
     const texts = list.map((s) =>
       this.add
-        .text(0, y, `◈ ${s.def.name} ${s.turnsLeft}`, this.tx('12px', TYPE_COLORS[s.def.flavorType]))
+        .text(0, y, `◈ ${s.def.name} ${s.turnsLeft}`, this.tx(by(14, 21), TYPE_COLORS[s.def.flavorType]))
         .setDepth(9)
     );
     const total = texts.reduce((w, t) => w + t.width, 0) + gap * (texts.length - 1);
@@ -255,9 +269,10 @@ export default class BattleScene extends Phaser.Scene {
     const need = xpToNext(a.level);
     const frac = atCap ? 1 : Math.max(0, Math.min(1, (a.xp ?? 0) / need));
     g.clear();
-    g.fillStyle(INT.cavewall, 1).fillRect(455, 276, BAR_W, 5);
-    g.fillStyle(atCap ? INT.good : INT.accent, 1).fillRect(455, 276, Math.round(BAR_W * frac), 5);
-    g.lineStyle(1, INT.edge, 1).strokeRect(455, 276, BAR_W, 5);
+    const { left, xp } = ownPlate();
+    g.fillStyle(INT.cavewall, 1).fillRect(left, xp, BAR_W, 5);
+    g.fillStyle(atCap ? INT.good : INT.accent, 1).fillRect(left, xp, Math.round(BAR_W * frac), 5);
+    g.lineStyle(1, INT.edge, 1).strokeRect(left, xp, BAR_W, 5);
     this.playerXpText.setText(atCap ? `XP MAX (Lv${GameState.levelCap})` : `XP ${a.xp ?? 0}/${need}`);
   }
 
@@ -332,11 +347,12 @@ export default class BattleScene extends Phaser.Scene {
 
   renderOptions() {
     this.clearOptions();
-    const x = 70;
-    const y0 = 418;
-    const sp = 25;
+    const x = by(70, 60);
+    const y0 = by(414, Math.max(390, this.promptText.y + this.promptText.height + 10));
+    const sp = by(Math.min(26, 158 / this.options.length), Math.min(38, (584 - y0) / this.options.length));
+    if (touch()) this.hint.setVisible(false);
     this.options.forEach((o, i) => {
-      const t = this.add.text(x, y0 + i * sp, '', this.tx('17px', HEX.ink)).setDepth(16);
+      const t = this.add.text(x, y0 + i * sp, '', this.tx(by(18, sp < 34 ? 23 : 26), HEX.ink)).setDepth(16);
       if (o.enabled) {
         t.setInteractive({ useHandCursor: true });
         t.on('pointerover', () => {
@@ -1036,6 +1052,7 @@ export default class BattleScene extends Phaser.Scene {
       return;
     }
     this.promptText.setText(this.msgQueue.shift());
+    this.hint.setVisible(true);
   }
 
   // ---- Input -------------------------------------------------------------
