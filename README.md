@@ -51,7 +51,7 @@ The game was decided in writing, and the writing is here.
 | :-- | :-- |
 | [`design/`](design) | The world, the creatures, the names and the art rules. My calls are marked. Agents may read it, not change it |
 | [`plans/`](plans) | Thirteen plans, from phase 3 on. Claude drafts one, I say yes or no, and only then is code written |
-| [`src/`](src) | The game, 7,200 lines. Claude Code wrote it with Phaser 3 |
+| [`src/`](src) | The game, 7,500 lines. Claude Code wrote it with Phaser 3 |
 | [`scripts/`](scripts) | The ten simulations, 5,000 lines |
 | [`reports/`](reports) | What got built, what got skipped and what went wrong, phases 11 to 14 |
 

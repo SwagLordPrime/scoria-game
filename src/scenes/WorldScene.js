@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { getMap, getSpawn } from '../data/maps/index.js';
 import { TILE_SIZE } from '../render/textures.js';
-import { by, touch, hint, HEAD } from '../render/screen.js';
+import { by, touch, hint, say, HEAD } from '../render/screen.js';
 import { TILE, tileAt, isWalkable } from '../data/tiles.js';
 import { GameState, markSeen } from '../systems/state.js';
 import { healParty } from '../systems/party.js';
@@ -89,7 +89,9 @@ export default class WorldScene extends Phaser.Scene {
 
   // ---- HUD ---------------------------------------------------------------
   buildHud() {
-    // A dark edge on the letters: on a tall map they lie over the trees and the road.
+    // On a tall map the lines at the top lie over the trees and the road: the letters have a
+    // dark edge, and a plate behind them that makes way when the player walks there.
+    this.hudBack = this.add.rectangle(0, 0, 1, 1, INT.panel, 0.88).setOrigin(0).setScrollFactor(0).setDepth(89);
     this.mapNameText = this.add
       .text(12, by(8, 5), '', this.menuStyle(by(16, 24), HEX.ink))
       .setStroke(HEX.bg, 3)
@@ -108,7 +110,8 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   refreshHud() {
-    this.hint.setVisible(!touch());
+    this.hint.setVisible(!touch() && !this.dialogueOpen);
+    this.hint.setText(this.menuOpen ? '↑/↓ select · Space confirm · Esc back' : 'Arrows/WASD move · Space interact · Esc menu');
     if (this.map) this.mapNameText.setText(this.map.name);
     const lead = GameState.party[0];
     if (lead) {
@@ -122,6 +125,12 @@ export default class WorldScene extends Phaser.Scene {
       // (an in-game New Game reset used to leave the old starter's line up).
       this.leadText.setText('');
     }
+    if (!this.view) return;
+    const last = this.leadText.text ? this.leadText : this.mapNameText;
+    const w = Math.max(this.mapNameText.width, this.leadText.width) + 24;
+    const h = last.y + last.height + 5;
+    const under = this.at(this.gy) - this.view.y < h + T && this.at(this.gx) - this.view.x < w + T;
+    this.hudBack.setSize(w, h).setVisible(-this.view.y < h - 7 && !under);
   }
 
   // ---- Map loading -------------------------------------------------------
@@ -830,7 +839,7 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   renderDialogue() {
-    this.dlgText.setText(this.dialogueLines[this.dialogueIndex]);
+    say(this.dlgText, this.dialogueLines[this.dialogueIndex], this.scale.width - 90);
   }
 
   advanceDialogue() {
@@ -1308,19 +1317,25 @@ export default class WorldScene extends Phaser.Scene {
   }
 
   toast(msg) {
+    // on a plate of its own, low enough to be read under an open menu
+    const x = this.scale.width / 2;
+    const y = this.scale.height - by(56, 44);
     const t = this.add
-      .text(this.scale.width / 2, by(70, 94), msg, this.menuStyle(by(18, 26), HEX.good))
-      .setStroke(HEX.bg, 6)
+      .text(x, y, msg, this.menuStyle(by(20, 26), HEX.good))
       .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(121);
+    const plate = this.add
+      .rectangle(x, y, t.width + 36, t.height + 18, INT.panel, 0.98)
+      .setStrokeStyle(2, INT.edge)
       .setScrollFactor(0)
       .setDepth(120);
     this.tweens.add({
-      targets: t,
+      targets: [t, plate],
       alpha: 0,
-      y: 50,
-      delay: 900,
-      duration: 600,
-      onComplete: () => t.destroy(),
+      delay: 1300,
+      duration: 400,
+      onComplete: () => [t, plate].forEach((o) => o.destroy()),
     });
   }
 }

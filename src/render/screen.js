@@ -19,6 +19,21 @@ export const HEAD = '"Jersey 10", Consolas, monospace';
 let shown = 1; // px of the page for one px of the stage
 export const hint = (size) => Math.max(size, Math.min(34, Math.ceil(16 / shown)));
 
+// Writes words into a text that wraps at `width`. When the last line would be one lonely word,
+// the lines are made a little shorter until it has company.
+export function say(text, words, width) {
+  const lines = (w) => {
+    text.style.wordWrapWidth = w;
+    return text.getWrappedText(words);
+  };
+  const lone = (l) => l.length > 1 && !l.at(-1).trim().includes(' ');
+  const count = lines(width).length;
+  let w = width;
+  while (w > width * 0.6 && lone(lines(w))) w -= 10;
+  if (lone(lines(w)) || lines(w).length > count) lines(width);
+  text.setText(words);
+}
+
 // The stage is 800 x 600 and the page stretches it to the room there is. Stretching a finished
 // picture breaks thin letters, so the canvas gets one pixel for every pixel of the screen it
 // covers, and the stage is drawn that much larger. The scenes never notice: they still work

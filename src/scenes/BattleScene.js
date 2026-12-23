@@ -40,7 +40,7 @@ import { wildWipeLoss, duelWipeLoss, gilt, addGilt } from '../systems/economy.js
 import { onFaint, onWinStanding, onSurvivedBattle, feedTreat, openTreatWindow } from '../systems/temper.js';
 import { TYPE_COLORS } from '../data/types.js';
 import { HEX, INT, shade } from '../data/palette.js';
-import { by, touch, hint } from '../render/screen.js';
+import { by, touch, hint, say } from '../render/screen.js';
 
 const BAR_W = 220; // health and XP bars, in px
 
@@ -177,16 +177,14 @@ export default class BattleScene extends Phaser.Scene {
     this.enemyStatusTexts = [];
     this.playerStatusTexts = [];
 
-    // Prompt + options. With keys: two boxes, and the keys named in the corner. With thumbs:
-    // one box, larger letters, and the button that turns the page.
-    const box = (y, h) => this.add.rectangle(W / 2, y, W - by(40, 32), h, INT.panel, 0.97).setStrokeStyle(2, INT.edge).setDepth(14);
-    if (touch()) box(463, 250);
-    else [[360, 50], [495, 190]].forEach(([y, h]) => box(y, h));
+    // One box for what is said and what can be chosen. In its corner: the keys, or with
+    // thumbs only the button that turns the page.
+    this.add.rectangle(W / 2, 463, W - 32, 250, INT.panel, 0.97).setStrokeStyle(2, INT.edge).setDepth(14);
     this.promptText = this.add
-      .text(by(40, 34), by(348, 347), '', { ...this.tx(by(17, 25), HEX.ink), wordWrap: { width: W - by(90, 68) } })
+      .text(34, by(350, 347), '', { ...this.tx(by(20, 25), HEX.ink), wordWrap: { width: W - 68 } })
       .setDepth(16);
     this.hint = this.add
-      .text(W - by(30, 34), by(581, 582), by('↑/↓ select · Space confirm · Esc back', '▸ OK'), this.tx(hint(by(17, 26)), by(HEX.dim, HEX.accent)))
+      .text(W - by(32, 34), by(580, 582), '', this.tx(hint(by(17, 26)), by(HEX.dim, HEX.accent)))
       .setOrigin(1, 1)
       .setDepth(16);
   }
@@ -347,12 +345,12 @@ export default class BattleScene extends Phaser.Scene {
 
   renderOptions() {
     this.clearOptions();
-    const x = by(70, 60);
-    const y0 = by(414, Math.max(390, this.promptText.y + this.promptText.height + 10));
-    const sp = by(Math.min(26, 158 / this.options.length), Math.min(38, (584 - y0) / this.options.length));
-    if (touch()) this.hint.setVisible(false);
+    const x = 60;
+    const y0 = Math.max(390, this.promptText.y + this.promptText.height + 10);
+    const sp = Math.min(by(32, 38), (584 - y0) / this.options.length);
+    this.hint.setText(by(`↑/↓ select · Space confirm${this.canBack ? ' · Esc back' : ''}`, ''));
     this.options.forEach((o, i) => {
-      const t = this.add.text(x, y0 + i * sp, '', this.tx(by(18, sp < 34 ? 23 : 26), HEX.ink)).setDepth(16);
+      const t = this.add.text(x, y0 + i * sp, '', this.tx(by(sp < 26 ? 18 : 20, sp < 34 ? 23 : 26), HEX.ink)).setDepth(16);
       if (o.enabled) {
         t.setInteractive({ useHandCursor: true });
         t.on('pointerover', () => {
@@ -680,13 +678,13 @@ export default class BattleScene extends Phaser.Scene {
           ? `The core holds. The wild ${enemy.name} was bound! Your party is full — it was sent to the box.`
           : `The core holds. The wild ${enemy.name} was bound! It joins your party.`;
       this.log(
-        [`You press the ${ITEMS[coreId].name.toLowerCase()} to the wild ${enemy.name}... (${pct}% hold)`, msg, ...xpLines],
+        [`You press the ${ITEMS[coreId].name.toLowerCase()} to the wild ${enemy.name}... (${pct}%\u00a0hold)`, msg, ...xpLines],
         () => this.runSteps(steps, () => this.end({ type: 'caught' }))
       );
     } else {
       // The core is gone either way — §3's whole point. The line says so plainly.
       const lines = [
-        `The ${ITEMS[coreId].name.toLowerCase()} flickers, strains — and the ${enemy.name} tears free. The core is spent. (${pct}% hold)`,
+        `The ${ITEMS[coreId].name.toLowerCase()} flickers, strains — and the ${enemy.name} tears free. The core is spent. (${pct}%\u00a0hold)`,
       ];
       this.enemyStrike(lines); // failed catch costs your turn (§4.4)
       if (this.active.hp > 0 && this.enemy.hp > 0) this.turnEndTicks(lines);
@@ -1051,8 +1049,8 @@ export default class BattleScene extends Phaser.Scene {
       if (cb) cb();
       return;
     }
-    this.promptText.setText(this.msgQueue.shift());
-    this.hint.setVisible(true);
+    say(this.promptText, this.msgQueue.shift(), this.scale.width - 68);
+    this.hint.setText(by('▸ Space', '▸ OK'));
   }
 
   // ---- Input -------------------------------------------------------------
