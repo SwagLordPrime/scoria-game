@@ -35,6 +35,12 @@ const T = TILE_SIZE;
 const MOVE_MS = 130; // tile-locked step duration (PHASE3 §3)
 const DIRV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const NPC_TINTS = [0xb9a27a, 0x8f9fa8, 0xa79ab0, 0x9aa47c];
+// How far a map may be enlarged to fill the stage. Only these steps: most marks in the art
+// are two pixels wide, and at 1.5 or a whole number they all stay the same width.
+const ENLARGE = [3, 2, 1.5];
+const TOP_LINES = 46; // px the two lines of text at the top need
+const FOOT_LINE = 26; // and the key hint at the bottom
+const BOX_TOP = 125; // the talk box starts this far above the bottom edge
 
 export default class WorldScene extends Phaser.Scene {
   constructor() {
@@ -82,12 +88,15 @@ export default class WorldScene extends Phaser.Scene {
 
   // ---- HUD ---------------------------------------------------------------
   buildHud() {
+    // A dark edge on the letters: on a tall map they lie over the trees and the road.
     this.mapNameText = this.add
-      .text(12, 10, '', { fontFamily: 'Consolas, monospace', fontSize: '16px', color: HEX.ink })
+      .text(12, 8, '', { fontFamily: 'Consolas, monospace', fontSize: '16px', color: HEX.ink })
+      .setStroke(HEX.bg, 3)
       .setScrollFactor(0)
       .setDepth(90);
     this.leadText = this.add
-      .text(12, 32, '', { fontFamily: 'Consolas, monospace', fontSize: '13px', color: HEX.dim })
+      .text(12, 27, '', { fontFamily: 'Consolas, monospace', fontSize: '13px', color: HEX.dim })
+      .setStroke(HEX.bg, 3)
       .setScrollFactor(0)
       .setDepth(90);
     this.hint = this.add
@@ -96,6 +105,7 @@ export default class WorldScene extends Phaser.Scene {
         fontSize: '12px',
         color: HEX.dim,
       })
+      .setStroke(HEX.bg, 3)
       .setScrollFactor(0)
       .setDepth(90);
   }
@@ -124,13 +134,14 @@ export default class WorldScene extends Phaser.Scene {
 
     this.map = getMap(mapId);
     this.reconcileGate(); // rubble ('X') vs opened threshold ('G') per the boss flag
-    const wpx = this.map.width * T;
-    const hpx = this.map.height * T;
+    this.frameMap();
+    const k = this.zoom;
+    const at = (tile) => this.at(tile);
 
     for (let y = 0; y < this.map.height; y++) {
       for (let x = 0; x < this.map.width; x++) {
         const def = TILE[this.map.grid[y][x]];
-        const img = this.add.image(x * T + T / 2, y * T + T / 2, def.key).setDepth(0);
+        const img = this.add.image(at(x), at(y), def.key).setScale(k).setDepth(0);
         this.tileGroup.add(img);
       }
     }
@@ -144,23 +155,27 @@ export default class WorldScene extends Phaser.Scene {
       if (o.type === 'core') {
         if (!GameState.flags.starterChoice) {
           const spr = this.add
-            .sprite(o.x * T + T / 2, o.y * T + T / 2 - 5, CORE_DETAILS[o.species].texture)
+            .sprite(at(o.x), at(o.y) - 5 * k, CORE_DETAILS[o.species].texture)
+            .setScale(k)
             .setDepth(5);
           this.objectGroup.add(spr);
         }
       } else if (o.type === 'sign') {
         const post = this.add
-          .rectangle(o.x * T + T / 2, o.y * T + T / 2, 12, 16, INT.wood)
+          .rectangle(at(o.x), at(o.y), 12, 16, INT.wood)
           .setStrokeStyle(1, INT.edge)
+          .setScale(k)
           .setDepth(4);
         this.objectGroup.add(post);
       } else if (o.type === 'board') {
         const plank = this.add
-          .rectangle(o.x * T + T / 2, o.y * T + T / 2, 26, 20, INT.wood)
+          .rectangle(at(o.x), at(o.y), 26, 20, INT.wood)
           .setStrokeStyle(1, INT.edge)
+          .setScale(k)
           .setDepth(4);
         const notice = this.add
-          .rectangle(o.x * T + T / 2 - 4, o.y * T + T / 2 - 1, 9, 12, 0xcfc7b8)
+          .rectangle(at(o.x) - 4 * k, at(o.y) - k, 9, 12, 0xcfc7b8)
+          .setScale(k)
           .setDepth(5);
         this.objectGroup.add(plank);
         this.objectGroup.add(notice);
@@ -170,7 +185,8 @@ export default class WorldScene extends Phaser.Scene {
     // npcs
     (this.map.npcs || []).forEach((n, i) => {
       const s = this.add
-        .sprite(n.x * T + T / 2, n.y * T + T / 2, 'npc')
+        .sprite(at(n.x), at(n.y), 'npc')
+        .setScale(k)
         .setDepth(6)
         .setTint(n.tint ?? NPC_TINTS[i % NPC_TINTS.length]);
       this.npcGroup.add(s);
@@ -183,7 +199,8 @@ export default class WorldScene extends Phaser.Scene {
     this.corelocks = corelocksOn(this.map.id, GameState.flags);
     this.corelocks.forEach((c) => {
       const s = this.add
-        .sprite(c.x * T + T / 2, c.y * T + T / 2, 'npc')
+        .sprite(at(c.x), at(c.y), 'npc')
+        .setScale(k)
         .setDepth(6)
         .setTint(c.tint ?? 0x9a8f7c);
       this.npcGroup.add(s);
@@ -196,19 +213,43 @@ export default class WorldScene extends Phaser.Scene {
     if (!this.player) this.player = this.add.sprite(0, 0, `player-${this.facing}`).setDepth(10);
     this.player
       .setTexture(`player-${this.facing}`)
-      .setPosition(this.gx * T + T / 2, this.gy * T + T / 2);
+      .setScale(k)
+      .setPosition(at(this.gx), at(this.gy));
 
     this.barkGiven = false; // PHASE14 §4: a fresh visit, a fresh bark
-    this.cameras.main.setBounds(0, 0, wpx, hpx);
-    this.cameras.main.setBackgroundColor(HEX.bg);
-    this.cameras.main.startFollow(this.player, true, 0.18, 0.18);
-    // center small maps
-    this.cameras.main.setScroll(
-      Phaser.Math.Clamp(this.player.x - this.scale.width / 2, 0, Math.max(0, wpx - this.scale.width)),
-      Phaser.Math.Clamp(this.player.y - this.scale.height / 2, 0, Math.max(0, hpx - this.scale.height))
+    const cam = this.cameras.main;
+    const { x, y, width, height } = this.view;
+    cam.setBounds(x, y, width, height);
+    cam.setBackgroundColor(HEX.bg);
+    cam.startFollow(this.player, true, 0.18, 0.18);
+    cam.setScroll(
+      Phaser.Math.Clamp(this.player.x - this.scale.width / 2, x, x + width - this.scale.width),
+      Phaser.Math.Clamp(this.player.y - this.scale.height / 2, y, y + height - this.scale.height)
     );
 
     this.refreshHud();
+  }
+
+  // How big to draw this map and where. `zoom` is the largest step that still fits the
+  // stage (every map so far fits whole). `view` is what the camera may show: the map with
+  // the same dark margin left and right, set between the lines of text when there is room.
+  // A map larger than the stage gets no margin and the camera follows the player.
+  frameMap() {
+    const { width: sw, height: sh } = this.scale;
+    const w = this.map.width * T;
+    const h = this.map.height * T;
+    this.zoom = ENLARGE.find((z) => w * z <= sw && h * z <= sh) ?? 1;
+    const mw = w * this.zoom;
+    const mh = h * this.zoom;
+    const room = sh - TOP_LINES - FOOT_LINE;
+    const left = Math.max(0, Math.round((sw - mw) / 2));
+    const top = mh <= room ? TOP_LINES + Math.round((room - mh) / 2) : Math.max(0, sh - FOOT_LINE - mh);
+    this.view = { x: -left, y: -top, width: Math.max(sw, mw), height: Math.max(sh, mh) };
+  }
+
+  // The middle of a tile, in drawn pixels.
+  at(tile) {
+    return (tile * T + T / 2) * this.zoom;
   }
 
   // Reconcile a map's gate tiles with its boss flag: rubble 'X' while undefeated,
@@ -292,8 +333,8 @@ export default class WorldScene extends Phaser.Scene {
     this.moving = true;
     this.tweens.add({
       targets: this.player,
-      x: nx * T + T / 2,
-      y: ny * T + T / 2,
+      x: this.at(nx),
+      y: this.at(ny),
       duration: MOVE_MS,
       onComplete: () => {
         this.gx = nx;
@@ -762,7 +803,11 @@ export default class WorldScene extends Phaser.Scene {
     this.dialogueIndex = 0;
     this.dialogueDone = onDone || null;
     const w = this.scale.width;
-    const h = this.scale.height;
+    // The box sits at the bottom, or up under the two lines of text when you, or what you
+    // face, are down there.
+    const low = this.at(Math.max(this.gy, this.gy + DIRV[this.facing][1])) - this.cameras.main.scrollY;
+    const inTheWay = low + (T / 2) * this.zoom > this.scale.height - BOX_TOP;
+    const h = inTheWay ? TOP_LINES + BOX_TOP : this.scale.height;
     this.dlgBg = this.add
       .rectangle(w / 2, h - 70, w - 40, 110, INT.panel, 0.97)
       .setStrokeStyle(2, INT.edge)

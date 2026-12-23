@@ -9,12 +9,24 @@
 // Purposes:
 //   (A) XP pacing — how many wild wins to take the starter from Lv5 to the cap.
 //   (B) Barrow-King re-tune — sweep boss stats vs level-capped teams; report win/loss.
+//   (C) The plan's own acceptance list (PHASE5_BUILD_PLAN §5) as pass or fail. Added
+//       2026-12-22: until then this script only printed tables. Two items on that list
+//       live on the screen and need the browser: handing the XP to every standing team
+//       member, and the XP bar with its messages.
 
-import { SPECIES, makeCreature, gainCreatureXp } from '../src/data/creatures.js';
+import { SPECIES, makeCreature, gainCreatureXp, rollEncounter } from '../src/data/creatures.js';
 import { computeDamage, playerActsFirst, chooseEnemyMove } from '../src/systems/combat.js';
 import {
-  statAtLevel, xpToNext, xpForDefeat, GROWTH, XP_CURVE_A, BASE_XP, BASE_LEVEL_CAP,
+  statAtLevel, xpToNext, xpForDefeat, levelCapFromFlags, GROWTH, XP_CURVE_A, BASE_XP, BASE_LEVEL_CAP,
 } from '../src/systems/progression.js';
+import { makeBoss } from '../src/data/bosses.js';
+import { getMap } from '../src/data/maps/index.js';
+
+let failures = 0;
+function check(label, cond) {
+  console.log(`  ${cond ? 'PASS' : 'FAIL'}  ${label}`);
+  if (!cond) failures++;
+}
 
 // ---- Boss instance from parameters (mirrors makeBoss shape) -----------------
 function makeBossParams({ hp, atk, def, spd = 4, drain = { above: 0.33, below: 0.43, threshold: 0.5 } }) {
@@ -48,6 +60,7 @@ function simBattle(team, boss, trace = false) {
   let active = team[0];
   let turns = 0;
   let frenzy = false;
+  let frenzyStrikes = 0; // how often the King struck and drank after dropping below half
   const alive = () => team.filter((c) => c.hp > 0).length;
   const teamHpLeft = () => team.reduce((s, c) => s + Math.max(0, c.hp), 0);
   const say = (m) => { if (trace) console.log('    ' + m); };
@@ -66,6 +79,7 @@ function simBattle(team, boss, trace = false) {
     if (d > 0) {
       const belowHalf = enemy.hp <= enemy.maxHp * enemy.drain.threshold;
       healed = Math.floor((belowHalf ? enemy.drain.below : enemy.drain.above) * d);
+      if (belowHalf && healed > 0) frenzyStrikes++;
       enemy.hp = Math.min(enemy.maxHp, enemy.hp + healed);
     }
     say(`King ${em.name} -> ${active.name} -${d}${healed ? ` (drains +${healed})` : ''}   [King ${enemy.hp}/${enemy.maxHp}, ${active.name} ${active.hp}/${active.maxHp}]`);
@@ -102,7 +116,7 @@ function simBattle(team, boss, trace = false) {
   return {
     win: true, turns,
     survivorHp: active.hp, survivorMax: active.maxHp, survivorName: active.name,
-    aliveLeft: alive(), teamHpLeft: teamHpLeft(),
+    aliveLeft: alive(), teamHpLeft: teamHpLeft(), frenzyStrikes,
   };
 }
 
@@ -149,14 +163,16 @@ const TRIALS = 1500;
 
 function evalBoss(boss, makeTeam) {
   let wins = 0, sumSurv = 0, worstSurv = Infinity, sumTeam = 0, worstTeam = Infinity,
-      sumTurns = 0, sumAlive = 0, teamSize = 0;
+      sumTurns = 0, sumAlive = 0, teamSize = 0, teamMax = 0, bestTeam = 0, leastFrenzy = Infinity;
   for (let i = 0; i < TRIALS; i++) {
     const t = makeTeam();
     teamSize = t.length;
+    teamMax = t.reduce((s, c) => s + c.maxHp, 0);
     const r = simBattle(t, boss);
     if (r.win) {
       wins++; sumSurv += r.survivorHp; sumTurns += r.turns; sumAlive += r.aliveLeft; sumTeam += r.teamHpLeft;
       worstSurv = Math.min(worstSurv, r.survivorHp); worstTeam = Math.min(worstTeam, r.teamHpLeft);
+      bestTeam = Math.max(bestTeam, r.teamHpLeft); leastFrenzy = Math.min(leastFrenzy, r.frenzyStrikes);
     }
   }
   const wr = (wins / TRIALS) * 100;
@@ -168,6 +184,8 @@ function evalBoss(boss, makeTeam) {
     worstTeam: wins ? worstTeam : '-',
     avgTurns: wins ? +(sumTurns / wins).toFixed(1) : '-',
     avgAlive: wins ? +(sumAlive / wins).toFixed(2) : '-',
+    mostLeft: wins ? bestTeam / teamMax : 1, // the easiest win, as a share of the team's HP
+    leastFrenzy: wins ? leastFrenzy : 0,
   };
 }
 
@@ -230,6 +248,130 @@ function traceOne(boss, lvl = 10) {
   simBattle(team([['Mireling', lvl], ['Fenmoth', lvl]]), boss, true);
 }
 
+// ---- (C) The plan's acceptance list, as pass or fail --------------------------
+function levelRules() {
+  console.log('\n=== (C1) LEVELS, XP AND THE CAP (plan §2.1 to §2.3) ===');
+  const wins = [4, 5, 6].map((enemyLv) => {
+    const c = makeCreature('Slagling', 5);
+    let n = 0;
+    while (c.level < BASE_LEVEL_CAP && n < 999) { gainCreatureXp(c, xpForDefeat(enemyLv), BASE_LEVEL_CAP); n++; }
+    return n;
+  });
+  check(`Lv5 to the first cap takes a fair stretch of play: ${wins.join(', ')} wins vs Lv4, 5, 6 wilds (15 to 25)`,
+    wins.every((n) => n >= 15 && n <= 25));
+  check(`the Barrow-King pays XP, more than any wild before him: ${xpForDefeat(18)} vs ${xpForDefeat(6)}`,
+    xpForDefeat(18) > xpForDefeat(6) && xpForDefeat(6) > 0);
+
+  const STATS = ['maxHp', 'atk', 'def', 'spd'];
+  const flat = Object.keys(SPECIES).filter((key) => {
+    const [lo, hi] = [makeCreature(key, 5), makeCreature(key, BASE_LEVEL_CAP)];
+    return !STATS.every((st) => hi[st] > lo[st]);
+  });
+  check(`all ${Object.keys(SPECIES).length} creatures gain HP, Atk, Def and Spd between Lv5 and Lv${BASE_LEVEL_CAP}${flat.length ? `: not ${flat.join(', ')}` : ''}`,
+    flat.length === 0);
+
+  const hurt = makeCreature('Mireling', 5);
+  hurt.hp -= 11;
+  const before = hurt.maxHp;
+  gainCreatureXp(hurt, xpToNext(5), BASE_LEVEL_CAP);
+  check(`a level grows the HP pool without healing: ${before} to ${hurt.maxHp} max, still 11 down`,
+    hurt.level === 6 && hurt.maxHp > before && hurt.maxHp - hurt.hp === 11);
+
+  const total = xpToNext(5) + xpToNext(6) + xpToNext(7) + 40;
+  const once = makeCreature('Fenmoth', 5);
+  const gain = gainCreatureXp(once, total, BASE_LEVEL_CAP);
+  const bits = makeCreature('Fenmoth', 5);
+  for (let i = 0; i < total; i++) gainCreatureXp(bits, 1, BASE_LEVEL_CAP);
+  const same = (a, b) => ['level', 'xp', 'hp', ...STATS].every((k) => a[k] === b[k]);
+  check(`one award can carry three levels, and ends where ${total} single points end (Lv${once.level}, ${once.xp} XP over)`,
+    gain.levels === 3 && once.level === 8 && once.xp === 40 && same(once, bits));
+
+  const capped = makeCreature('Sistern', 5);
+  const hit = gainCreatureXp(capped, 1e6, BASE_LEVEL_CAP);
+  const again = gainCreatureXp(capped, 1e6, BASE_LEVEL_CAP);
+  check(`no award goes past the cap: a million XP stops at Lv${capped.level}, twice`,
+    capped.level === BASE_LEVEL_CAP && hit.hitCap && again.levels === 0 && capped.xp === 0);
+  check(`the cap is ${levelCapFromFlags({})}, and ${levelCapFromFlags({ barrowKingDefeated: true })} once the Barrow-King falls`,
+    levelCapFromFlags({}) === 10 && levelCapFromFlags({ barrowKingDefeated: true }) === 15);
+}
+
+// The same creature, at the same level, against what each map really rolls.
+function wildsRules() {
+  console.log('\n=== (C2) THE CAVE IS A STEP UP FROM THE ROUTE (plan §2.4) ===');
+  const FIGHTS = 3000;
+  const against = (mapId, level) => {
+    let lost = 0, won = 0;
+    for (let i = 0; i < FIGHTS; i++) {
+      const wild = rollEncounter(getMap(mapId).encounters.table, Math.random, mapId);
+      const me = makeCreature('Slagling', level);
+      const strike = (from, to, move) => { to.hp = Math.max(0, to.hp - computeDamage(from, move, to)); };
+      while (me.hp > 0 && wild.hp > 0) {
+        const mine = () => strike(me, wild, bestMove(me, wild));
+        const its = () => strike(wild, me, chooseEnemyMove(wild, me));
+        const order = playerActsFirst(me, wild) ? [mine, its] : [its, mine];
+        order[0]();
+        if (me.hp > 0 && wild.hp > 0) order[1]();
+      }
+      lost += (me.maxHp - me.hp) / me.maxHp;
+      if (me.hp > 0) won++;
+    }
+    return { lost: lost / FIGHTS, won: won / FIGHTS };
+  };
+  const pc = (n) => `${Math.round(n * 100)}%`;
+  for (const level of [5, 6, 7]) {
+    const r = against('route', level), c = against('cave', level);
+    check(`Slagling Lv${level}: a cave fight costs ${pc(c.lost)} of its HP, a route fight ${pc(r.lost)} (at least a fifth more), and it wins ${pc(c.won)} vs ${pc(r.won)}`,
+      c.lost >= r.lost * 1.2 && c.won < r.won);
+  }
+}
+
+async function saveRules() {
+  console.log('\n=== (C3) LEVELS SURVIVE A RELOAD AND A NEW GAME CLEARS THEM (plan §4) ===');
+  const store = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+  };
+  const { saveGame, loadGame, newGame } = await import('../src/systems/save.js');
+  const { GameState } = await import('../src/systems/state.js');
+  newGame();
+  const c = makeCreature('Mireling', 5);
+  gainCreatureXp(c, xpToNext(5) + xpToNext(6) + 31, 15);
+  c.hp -= 9;
+  GameState.party = [c];
+  GameState.flags.barrowKingDefeated = true;
+  saveGame();
+  GameState.party = [];
+  GameState.levelCap = 0;
+  loadGame();
+  const back = GameState.party[0];
+  check(`Lv${c.level} with ${c.xp} XP and ${c.hp}/${c.maxHp} HP comes back the same, and the cap is still ${GameState.levelCap}`,
+    ['species', 'level', 'xp', 'hp', 'maxHp', 'atk', 'def', 'spd'].every((k) => back[k] === c[k]) &&
+    back.level === 7 && back.xp === 31 && GameState.levelCap === 15);
+  newGame();
+  check(`a New Game starts with nobody on the team and the cap back at ${GameState.levelCap}`,
+    GameState.party.length === 0 && GameState.levelCap === 10 && !GameState.flags.barrowKingDefeated);
+}
+
+// Ember-only loses, Bloom and Gale win tensely: this phase's own numbers, then the King
+// as he stands in the game now (phase 6 raised his Atk by two).
+function kingRules() {
+  console.log('\n=== (C4) THE BARROW-KING, TEAMS AT THE CAP (plan §3) ===');
+  const T = TEAMS(BASE_LEVEL_CAP);
+  for (const [who, boss] of [['as this phase left him', CANDIDATE], ['as he is in the game now', makeBoss('BarrowKing')]]) {
+    const tag = `the King ${who} (HP${boss.maxHp} Atk${boss.atk} Def${boss.def})`;
+    const one = evalBoss(boss, T['Ember-only (Slagling x1)']), three = evalBoss(boss, T['Ember-only (Slagling x3)']);
+    check(`${tag} beats Ember-only every time: ${one.wr}% and ${three.wr}% wins for one Slagling and for three`,
+      one.wr === 0 && three.wr === 0);
+    for (const lead of ['Mireling', 'Fenmoth']) {
+      const r = evalBoss(boss, T[`Bloom/Gale lead ${lead}`]);
+      check(`... loses to Bloom and Gale led by ${lead}, tensely: ${r.wr}% wins, at most ${Math.round(r.mostLeft * 100)}% of the team's HP left (under half), after ${r.leastFrenzy} blows in his frenzy (3 or more)`,
+        r.wr === 100 && r.mostLeft < 0.5 && r.leastFrenzy >= 3);
+    }
+  }
+}
+
 pacingReport();
 if (process.argv.includes('--sweep')) sweep();
 // Finalists — want: Ember-only loses at every level; Bloom/Gale (either lead) wins at both
@@ -245,3 +387,10 @@ for (const p of [
 const CANDIDATE = makeBossParams({ hp: 105, atk: 13, def: 12 });
 traceOne(CANDIDATE, 10);
 traceOne(CANDIDATE, 8);
+
+levelRules();
+wildsRules();
+await saveRules();
+kingRules();
+console.log(failures ? `\n*** ${failures} TOTAL FAILURE(S) ***` : '\nALL CHECKS PASS');
+process.exit(failures ? 1 : 0);

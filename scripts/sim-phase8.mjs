@@ -264,3 +264,6 @@ substrateTest();
 console.log(failures ? `\n  *** ${failures} FAILURE(S) ***` : '\n  all substrate checks pass');
 suite('CANONICAL max-damage play', CANONICAL);
 suite('SEEKER status-fishing play', SEEKER);
+
+console.log(failures ? `\n*** ${failures} TOTAL FAILURE(S) ***` : '\nALL CHECKS PASS');
+process.exit(failures ? 1 : 0);

@@ -289,3 +289,6 @@ suite('SEEKER status-fishing play (the new tech ceiling)', SEEKER);
 
 console.log('=== (B) TRACE — seeker duo (lead Mireling w/ Blightspore) vs the King ===');
 simBattle(TEAMS['Bloom/Gale lead Mireling Lv10'](), makeBoss('BarrowKing'), SEEKER, true);
+
+console.log(failures ? `\n*** ${failures} TOTAL FAILURE(S) ***` : '\nALL CHECKS PASS');
+process.exit(failures ? 1 : 0);

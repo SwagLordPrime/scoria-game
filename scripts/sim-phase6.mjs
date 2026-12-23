@@ -302,3 +302,6 @@ const CANDIDATE = makeBossParams({ hp: 105, atk: 15, def: 12 });
 traceOne(CANDIDATE, 'Ember-only: Forgewrought Lv10');
 traceOne(CANDIDATE, 'Bloom/Gale lead Mireling Lv10');
 traceOne(CANDIDATE, 'Bloom/Gale lead Fenmoth Lv10');
+
+console.log(failures ? `\n*** ${failures} TOTAL FAILURE(S) ***` : '\nALL CHECKS PASS');
+process.exit(failures ? 1 : 0);

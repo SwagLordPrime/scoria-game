@@ -615,3 +615,4 @@ const canon = suite('CANONICAL max-damage play', CANONICAL);
 const seeker = suite('SEEKER status-fishing play', SEEKER);
 bossAssertions(canon, seeker);
 console.log(failures ? `\n*** ${failures} TOTAL FAILURE(S) ***` : '\nALL CHECKS PASS');
+process.exit(failures ? 1 : 0);

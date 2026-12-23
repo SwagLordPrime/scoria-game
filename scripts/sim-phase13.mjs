@@ -540,7 +540,7 @@ const P12_BARS = {
 };
 
 // §7 asks for {0, 2 salves, 2 deep salves}. The 1-salve row is added because it is the
-// question SwagLordPrime will actually ask when he reads the flags below: does a per-battle item
+// question SwagLordPrime will actually ask when reading the flags below: does a per-battle item
 // CAP hold the Ember wall where price cannot? (MEGA_BLOCKERS B-6.)
 const BUDGETS = [
   ['0 items', null],

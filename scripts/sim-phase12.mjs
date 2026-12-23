@@ -552,7 +552,9 @@ const P11_MISERY = {
 
 function miseryCheck() {
   console.log('\n=== (F) THE MISERY RE-RUN — wild learnsets ON (loss rate for the player) ===');
-  const N = 2000;
+  // 20,000 fights a cell. At 2,000 the dice alone pushed an unmoved cell over the 2-point
+  // line about once in 25 runs, and the whole script failed for nothing.
+  const N = 20000;
   const soloLoss = (starterMake, wildMake) => {
     let losses = 0;
     for (let i = 0; i < N; i++) {

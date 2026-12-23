@@ -41,6 +41,8 @@ import { onFaint, onWinStanding, onSurvivedBattle, feedTreat, openTreatWindow } 
 import { TYPE_COLORS } from '../data/types.js';
 import { HEX, INT, shade } from '../data/palette.js';
 
+const BAR_W = 220; // health and XP bars, in px
+
 // Turn-based battle. Ports PHASE3 §4 exactly: damage/turn order (§4.3), catching (§4.4),
 // and swap-costs-your-turn (§4.3).
 // PHASE12 §2 — DUELS. A corelock duel is this same battle with three laws bolted on:
@@ -186,6 +188,8 @@ export default class BattleScene extends Phaser.Scene {
     return INT.bad;
   }
 
+  // The number sits to the right of its bar. BAR_W leaves room for three digits a side
+  // ("105/105"), in a wide font as well.
   drawBar(g, x, y, w, h, frac) {
     g.clear();
     g.fillStyle(INT.cavewall, 1).fillRect(x, y, w, h);
@@ -205,14 +209,14 @@ export default class BattleScene extends Phaser.Scene {
         : 'wild';
     this.enemyType.setText(`${e.type} · ${e.role} · ${stance}`);
     this.enemyHpText.setText(`${e.hp}/${e.maxHp}`);
-    this.drawBar(this.enemyBarG, 40, 98, 250, 9, e.hp / e.maxHp);
+    this.drawBar(this.enemyBarG, 40, 98, BAR_W, 9, e.hp / e.maxHp);
 
     const a = this.active;
     this.playerSprite.setTexture(`creature-${a.species}`);
     this.playerName.setText(`${a.name}   Lv${a.level}`);
     this.playerType.setText(`${a.type} · ${a.role}`);
     this.playerHpText.setText(`${a.hp}/${a.maxHp}`);
-    this.drawBar(this.playerBarG, 455, 258, 270, 9, a.hp / a.maxHp);
+    this.drawBar(this.playerBarG, 455, 258, BAR_W, 9, a.hp / a.maxHp);
     this.drawXpBar(a);
     this.refreshStatusChips();
   }
@@ -251,9 +255,9 @@ export default class BattleScene extends Phaser.Scene {
     const need = xpToNext(a.level);
     const frac = atCap ? 1 : Math.max(0, Math.min(1, (a.xp ?? 0) / need));
     g.clear();
-    g.fillStyle(INT.cavewall, 1).fillRect(455, 276, 270, 5);
-    g.fillStyle(atCap ? INT.good : INT.accent, 1).fillRect(455, 276, Math.round(270 * frac), 5);
-    g.lineStyle(1, INT.edge, 1).strokeRect(455, 276, 270, 5);
+    g.fillStyle(INT.cavewall, 1).fillRect(455, 276, BAR_W, 5);
+    g.fillStyle(atCap ? INT.good : INT.accent, 1).fillRect(455, 276, Math.round(BAR_W * frac), 5);
+    g.lineStyle(1, INT.edge, 1).strokeRect(455, 276, BAR_W, 5);
     this.playerXpText.setText(atCap ? `XP MAX (Lv${GameState.levelCap})` : `XP ${a.xp ?? 0}/${need}`);
   }
 
@@ -635,8 +639,10 @@ export default class BattleScene extends Phaser.Scene {
   }
 
   // Spend the core and throw it. Spent whether it holds or not (§3) — that is what
-  // makes cores an economy instead of a button.
+  // makes cores an economy instead of a button. The bag lists cores too, so a boss or a
+  // duel refuses here with the same line Bind gives: no core spent, no turn cost.
   throwCore(coreId) {
+    if (!this.isWild()) return this.resolveCatch();
     const mult = ITEMS[coreId].bindMult;
     removeItem(coreId, 1);
     const enemy = this.enemy;
