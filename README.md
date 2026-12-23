@@ -1,16 +1,18 @@
-<p align="center"><a href="https://swaglordprime.github.io/scoria/"><picture><source media="(max-width: 600px)" srcset="screenshots/banner-phone.png"><img src="screenshots/banner.png" width="100%" alt="SCORIA, in letters of pale rock that stand in lava. Under them two of its creatures fight: Warkiln spits a ball of fire at Voltwraith. It opens the game."></picture></a></p>
+<p align="center"><a href="https://swaglordprime.github.io/scoria/"><picture><source media="(max-width: 600px)" srcset="screenshots/banner-phone.png"><img src="screenshots/banner.png" width="100%" alt="SCORIA, in letters of pale rock that stand in lava. Under them two of its creatures fight: Warkiln spits a ball of fire at Voltwraith. It opens the newer version of the game."></picture></a></p>
 
-**A creature-collector RPG you can [play right here](https://swaglordprime.github.io/scoria/).** Nothing to install, no sign-in.
+**The first version of my monster-collecting game.** It's finished, and its fights are turn-based.
 
-You're a merc in the ruins after a war. Bind creatures to cores, fight for pay, try not to go broke. It's a finished turn-based prototype. I decided what it is. AI agents wrote the code.
+A newer version [plays in your browser](https://swaglordprime.github.io/scoria/), nothing to install. Its fights run in real time, on ground that burns, floods and carries lightning. Its code is private for now. This version is the one you can read, test and [run yourself](#run-it-yourself).
 
-[Play it](https://swaglordprime.github.io/scoria/) · [Case study](CASE_STUDY.md) · [All my builds](https://swaglordprime.github.io)
+You're a fighter for hire in the ruins after a war. Collect monsters, fight for pay, try not to go broke. I decided what the game is. AI agents wrote the code.
+
+[Play the newer version](https://swaglordprime.github.io/scoria/) · [Case study](CASE_STUDY.md) · [All my builds](https://swaglordprime.github.io)
 
 <a href="#run-it-yourself"><picture><source media="(max-width: 600px)" srcset="screenshots/proof-phone.png"><img src="screenshots/proof.png" width="100%" alt="SCORIA 10 of 10"></picture></a>
 
 Ten simulations play by the game's rules without the game. All ten pass, re-run December 23, 2026.
 
-<p align="center"><img src="screenshots/scoria.gif" width="830" alt="Fifteen seconds of the game: a fight with the Barrow-King, a walk into tall grass, fighting and binding a moth, then an evolution."></p>
+<p align="center"><img src="screenshots/scoria.gif" width="830" alt="Fifteen seconds of this version: a fight with the Barrow-King, a walk into tall grass, fighting and binding a moth, then an evolution."></p>
 
 ## What's in it
 
@@ -57,8 +59,8 @@ The game was decided in writing, and the writing is here.
 
 ## What went wrong
 
-Winning a duel paid nothing. Every simulation passed. A live run in the browser caught it. The [case study](CASE_STUDY.md) has that story, two more bugs, and what the prototype can't do.
+Winning a duel paid nothing. Every test passed. Playing it caught it. The [case study](CASE_STUDY.md) has that story, two more bugs, and what this version can't do.
 
 ## About this copy
 
-It's a snapshot without the private history. A packaged build, a handoff note, editor settings and a few lines about other private projects are left out. The game code is the same apart from names in comments and a few fixes from December 2026, mostly to the screen. [`ROADMAP.md`](ROADMAP.md) is the first long-range plan, kept as a record. Nothing past phase 14 is here.
+It's a snapshot without the private history. A packaged build, a handoff note, editor settings and a few lines about other private projects are left out. The game code is the same apart from names in comments and a few fixes from December 2026, mostly to the screen. [`ROADMAP.md`](ROADMAP.md) is the first long-range plan, kept as a record. Nothing past phase 14 is here, so the newer version isn't either.

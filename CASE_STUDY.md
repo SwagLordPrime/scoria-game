@@ -1,12 +1,12 @@
 # Case study: SCORIA
 
-I wanted to make a real game that I could finish, without being a programmer. SCORIA is that game: a dark creature-collector RPG, seven maps long, that runs in a browser.
+I wanted to make a real game that I could finish, without being a programmer. SCORIA is that game: a dark monster-collecting RPG that runs in a browser. This is how its first version got made. It's seven maps long, and its fights are turn-based.
 
 <table>
 <tr><th align="left">My part</th><td>The world, the creatures, the rules, what counts as done, and a yes or no on every plan</td></tr>
 <tr><th align="left">The agents' part</th><td>Claude drafted the plans with me. Claude Code wrote all of the code</td></tr>
 <tr><th align="left">Built with</th><td>Phaser 3, Vite and plain JavaScript, with Node scripts for the checks</td></tr>
-<tr><th align="left">State</th><td>Finished turn-based prototype, phases 0 to 14</td></tr>
+<tr><th align="left">State</th><td>This version is finished: phases 0 to 14. A <a href="https://swaglordprime.github.io/scoria/">newer one</a>, with fights in real time, is being built. Its code is private for now</td></tr>
 </table>
 
 ## The problem
@@ -41,7 +41,7 @@ The contracts screen crashed the moment it had a contract to show. The one test 
 
 You can't bind the Barrow-King, and the Bind button says so. But the Item menu lists cores too, and nobody had told it. Throw one from there and the boss fight could freeze. In a duel, you could walk off with your rival's creature.
 
-Every simulation missed it. It was found and fixed in December 2026, after the prototype was finished. The bag now gives the same refusal the button does.
+Every simulation missed it. It was found and fixed in December 2026, after this version was finished. The bag now gives the same refusal the button does.
 
 <p><img src="screenshots/boss-refusal.png" width="830" alt="The boss fight after the fix. A core was just thrown from the Item menu, and the game answers: No core can bind the Barrow-King. It is far beyond binding."></p>
 
@@ -49,12 +49,12 @@ Every simulation missed it. It was found and fixed in December 2026, after the p
 
 - **The simulations can't open the game.** They run the rules, not the screens. Two of the three bugs above lived in the screens.
 - **Mycelegion can't be met yet.** It evolves at level 17. This build stops at 15, on purpose.
-- **The fights are menus.** You pick a move, then they pick one. That was the plan for this prototype.
+- **The fights are menus.** You pick a move, then they pick one. That was the plan for this version. In the [newer one](https://swaglordprime.github.io/scoria/) they run in real time.
 - **There's no sound**, and the text is small on a phone.
 
 ## What I took from it
 
 - The simulations passed and the game was still broken. Someone has to play it, or an agent has to drive it in a browser, before it counts as done.
-- Every agent starts cold. [`ROADMAP.md`](ROADMAP.md) says why each big call was made, so none of them has to work it out again.
+- Every agent starts with no memory of yesterday. [`ROADMAP.md`](ROADMAP.md) says why each big call was made, so none of them has to work it out again.
 
-[Play it](https://swaglordprime.github.io/scoria/) · [Run it yourself](README.md#run-it-yourself) · [All my builds](https://swaglordprime.github.io)
+[Play the newer version](https://swaglordprime.github.io/scoria/) · [Run this one yourself](README.md#run-it-yourself) · [All my builds](https://swaglordprime.github.io)
