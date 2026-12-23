@@ -1,4 +1,4 @@
-<p align="center"><a href="https://swaglordprime.github.io/scoria/"><picture><source media="(max-width: 600px)" srcset="screenshots/banner-phone.png"><img src="screenshots/banner.png" width="100%" alt="SCORIA, in letters of pale rock that stand in lava. Creatures from the game line up under them. It opens the game."></picture></a></p>
+<p align="center"><a href="https://swaglordprime.github.io/scoria/"><picture><source media="(max-width: 600px)" srcset="screenshots/banner-phone.png"><img src="screenshots/banner.png" width="100%" alt="SCORIA, in letters of pale rock that stand in lava. Under them two of its creatures fight: Warkiln spits a ball of fire at Voltwraith. It opens the game."></picture></a></p>
 
 **A creature-collector RPG you can [play right here](https://swaglordprime.github.io/scoria/).** Nothing to install, no sign-in.
 
@@ -8,7 +8,7 @@ You're a merc in the ruins after a war. Bind creatures to cores, fight for pay, 
 
 <a href="#run-it-yourself"><picture><source media="(max-width: 600px)" srcset="screenshots/proof-phone.png"><img src="screenshots/proof.png" width="100%" alt="SCORIA 10 of 10"></picture></a>
 
-Ten simulations play by the game's rules without the game. All ten pass, re-run December 22, 2026.
+Ten simulations play by the game's rules without the game. All ten pass, re-run December 23, 2026.
 
 <p align="center"><img src="screenshots/scoria.gif" width="830" alt="Fifteen seconds of the game: a fight with the Barrow-King, a walk into tall grass, fighting and binding a moth, then an evolution."></p>
 
@@ -16,7 +16,7 @@ Ten simulations play by the game's rules without the game. All ten pass, re-run 
 
 <picture><source media="(max-width: 600px)" srcset="screenshots/creatures-phone.png"><img src="screenshots/creatures.png" width="100%" alt="The 20 creatures by name, on shelves of lava rock. Lines that evolve: Slagling, Forgewrought, Warkiln. Marrowling, Ossclad, Bonemarch. Staticur, Voltwraith. Sporemote, Mycelegion. Ashcap, Mycolith. On their own: Mireling, Fenmoth, Sistern, Ashwhelp, Snarebriar, Fenlight, Borck, Murkmaw."></picture>
 
-- **20 creatures**, and the Barrow-King, who can't be bound. One of the 20, Mycelegion, can't be met yet.
+- **20 creatures**, shown as the game draws them. The two fighting at the top were redrawn, bigger, for my website. The Barrow-King can't be bound, and one of the 20, Mycelegion, can't be met yet.
 - **Turn-based fights** with 34 moves, nine status effects and evolution.
 - **Work for pay:** seven contracts, five duels, four tiers of loot, and a currency called gilt.
 - **Saves** on every map change and every rest at a hearth.
