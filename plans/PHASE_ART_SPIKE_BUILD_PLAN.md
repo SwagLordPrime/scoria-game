@@ -74,7 +74,7 @@ Commit, tag **`art-spike`**, write `reports/ART_SPIKE_REPORT.md` (Leg 0 + Leg 1)
 
 **Rig (ledger #34):** hosted **Retro Diffusion** (~$10–15 one month, cancel after) —
 purpose-built pixel model, native small-canvas output, palette-lock, background removal.
-Local ComfyUI on the RX 7900 (ROCm/WSL) stays the documented batch-scale option if the
+Local ComfyUI on the gaming PC (ROCm/WSL) stays the documented batch-scale option if the
 subscription chafes — decided at the go/no-go, not before.
 
 **The trio (spans the roster's whole material range):**
@@ -110,7 +110,7 @@ rounds per numen before a keeper; that's normal, not failure.
 **On GO:** batch the remaining 18 via the prompt sheet as ride-along "art batch"
 sessions (5–7 numens each, starters → route wilds → Hollow → boss), then Arc G pulls
 (title moment, juice, audio) for the friend build.
-**On NO-GO:** the fallbacks in order — (a) local ComfyUI + pixel LoRAs on the 7900
+**On NO-GO:** the fallbacks in order — (a) local ComfyUI + pixel LoRAs on the gaming PC
 (different model character, $0), (b) PixelLab (skeleton-rig characters), (c) commission
 just the 3 starters + boss, procedural for the rest. The loader seam (Leg 1) survives
 any of these — nothing is wasted.

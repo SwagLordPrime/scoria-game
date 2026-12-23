@@ -17,7 +17,7 @@
 
 **Tool settings**
 - **Retro Diffusion (the spike rig):** size 48×48 native (or 96×96 → clean 2× downscale), palette-lock ON with `design/scoria-palette.png`, background removal ON, 12–16 generations per numen.
-- **ComfyUI fallback (local, RX 7900 XT/XTX):** SD1.5/SDXL + pixel-art LoRA, 512×512, ~25 steps, downscale to 48 + palette re-index (the style bible §3 ramps), background knockout.
+- **ComfyUI fallback (local, on the gaming PC):** SD1.5/SDXL + pixel-art LoRA, 512×512, ~25 steps, downscale to 48 + palette re-index (the style bible §3 ramps), background knockout.
 - Per-numen lines below give: the in-code blurb (the true brief), the prompt subject, body ramps + accent, the silhouette must-read, the one wrong detail, and per-numen don'ts.
 
 ---

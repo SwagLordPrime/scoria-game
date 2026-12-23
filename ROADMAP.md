@@ -1,6 +1,6 @@
 # SCORIA: What the War Left — The Road From Demo to Full Game
 
-**Doc status:** LIVING — the master plan (written 2026-08-06, after the Phase 0–9 audit)
+**Doc status:** kept as a record. This is the original long-range plan (written 2026-08-06, after the Phase 0–9 audit); this public copy of the game stops at phase 14. A few lines were cut or corrected for this copy.
 **Supplements:** `design/*` (the bible) · `PHASE*_BUILD_PLAN.md` (the per-phase pattern this doc feeds)
 **Owner:** SwagLordPrime · Chat-side Claude authored, SwagLordPrime approves
 
@@ -24,10 +24,10 @@
 | **Statuses** | 8 in data: Burn/Poison/Bleed/Rot + wave-1 (Slowed, Calcified wired; Hasted, Drowning shipped-unwired by design). Self-target hook works (Calcify). |
 | **Boss** | The Barrow-King: Lifedrain + frenzy, defeat-only, sim-verified difficulty (Ember-only always loses; Bloom/Gale wins on a knife-edge). |
 | **Persistence** | Save v3 to localStorage, autosave on transitions/rests, slim rehydrating save shape, level cap recomputed from flags. |
-| **Verification** | `scripts/sim-phase5..9.mjs` — a real regression harness. This is rare discipline for a hobby project; it's the reason balance survives each phase. |
+| **Verification** | `scripts/sim-phase5..9.mjs`: a regression harness. It's the reason balance survives each phase. |
 | **Identity** | SCORIA title live, numen/Numinary/bind vocabulary live, name ledger locked, world pass complete (story spine, 10 factions, 150-numen north star, demo roster). |
 
-**Honest strengths:** the architecture is genuinely good — content = data, systems have clean seams, every phase shipped with a sim. The design bible is deeper than most shipped indie games. The phase-plan → Code → sim-verify cadence is a proven factory.
+**Strengths:** content is data, systems have clean seams, and phases 5 to 9 each have a sim. The phase-plan → Code → sim-verify cadence works.
 
 **Gaps and risks (fix-first items in §7):**
 
@@ -103,7 +103,7 @@ The most important arc: it proves the **repeatable region recipe** (world → ro
 
 ### Arc E — The story lands (P23–P26)
 
-Story content is written **chat-side with SwagLordPrime** (the tone bar is his); Code wires delivery. Every phase reuses the P14 flag framework.
+Story content is written **chat-side with SwagLordPrime** (the tone bar is theirs); Code wires delivery. Every phase reuses the P14 flag framework.
 
 | Phase | What ships | Notes |
 | --- | --- | --- |
@@ -283,7 +283,7 @@ Budget honesty: $0 (full local) to ~$15/mo (hosted RD/PixelLab convenience). Ver
 | 31 | Art style | **Mid-res pixel at NATIVE 48×48 on the locked palette** ("go with what you recommend," 2026-08-10) — pinned to the live `creature-*` texture keys so art swaps in with zero code changes. Law: `design/ART_STYLE_BIBLE.md`. | ART SPIKE, all art |
 | 32 | Art coverage | **One hero side-view battle sprite per species: 20 + the Barrow-King = 21** (code count of record; the "18" was slots, not forms). Authored facing RIGHT, enemy slot mirrored. Overworld stays procedural for now. | ART SPIKE |
 | 33 | Animation | **Static sprites + tween juice** (breath-bob, hit-shake, lunge, faint-crumble); no frame animation this milestone. | ART SPIKE, P31 |
-| 34 | Art rig | Machine scanned (SwagLordPrime's ask): **RX 7900 XT/XTX 20–24GB, 7950X3D, 64GB — high-end but AMD.** Call: **hosted Retro Diffusion for the spike** (~$10–15/mo, cancel after; purpose model, palette-lock, zero setup) — local ComfyUI-on-ROCm stays the documented batch-scale option, decided at go/no-go. *(Chat rec under delegated authority; standing unless vetoed.)* | ART SPIKE |
+| 34 | Art rig | Machine scanned (SwagLordPrime's ask): **a high-end gaming PC, but AMD.** Call: **hosted Retro Diffusion for the spike** (~$10–15/mo, cancel after; purpose model, palette-lock, zero setup) — local ComfyUI-on-ROCm stays the documented batch-scale option, decided at go/no-go. *(Chat rec under delegated authority; standing unless vetoed.)* | ART SPIKE |
 | 35 | Duel tunes (B-1/2/3) | **Apply all three:** sellsword → Lv9/9 (≈74.2%), outrider → Lv9/8 (≈62.4%), collector → Lv14/12 (≈45.9%) — all measured in-band; kits/purses/prose unchanged. | spike Leg 0 |
 | 36 | The Ember wall (B-6) | **Item-lock the Barrow-King's chamber** — a flag + one refusal line ("Nothing you carry will help you here," veto-able), never his stats. All locked bars survive verbatim. | spike Leg 0, every gate boss |
 | 37 | The friend build (B-8) | **Ships double-clickable:** vite `iife` output + re-verify + re-zip. RUN-ME shrinks to one line. | spike Leg 0, P32 |
